@@ -73,7 +73,7 @@ window.WORKSHOP = {
   // 시트의 Responses 탭에서 Approved 체크 + Slot(D1-1 ~ D2-5) 선택 → 시간표/팝업/Speakers에 자동 반영 (최대 5분 지연)
   registration: {
     form: 'https://docs.google.com/forms/d/e/1FAIpQLSf6xhe_THxFr491D7bRBugnDAF8lnEP5hUVcuHxfztFLyP_vg/viewform',
-    approvedCsv: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSKOEXUrxNnF8F8kzEfA9ECwQBOJWCu6HuwIoA2_DR3TLVA9TzMjShmyjvnLhlnaUTs5E6ax8m_cXtB/pub?gid=1491366729&single=true&output=csv',
+    approvedCsv: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRF1Zq4YheDiUbjOwtaW0DC0sh-GxhnrwsNdybi8yoWqxvRaKhuqdphTg8e3jfrJDwHkBdAwp_3y9vm/pub?gid=1693651114&single=true&output=csv',
     note: '',
   },
 
