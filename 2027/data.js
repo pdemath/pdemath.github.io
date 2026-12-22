@@ -1,0 +1,62 @@
+/*
+ * 2027 워크숍 페이지 내용. 이 파일만 고치면 페이지가 바뀝니다.
+ * - 아직 안 정해진 항목은 빈 배열 [] 로 두면 "To be announced"로 표시됩니다.
+ * - 초록(abstract)에는 $...$ 로 LaTeX 수식을 쓸 수 있습니다. 줄바꿈은 <br><br>.
+ * - 문자열 안에 작은따옴표(')가 들어가면 \' 로 쓰거나 백틱(`)으로 감싸세요.
+ */
+window.WORKSHOP = {
+  year: 2027,
+  seriesName: 'Winter Workshop on PDE and Applied Mathematics',
+  shortName: 'PDEMATH 2027',
+  pageTitle: '2027 Winter Workshop on PDE and Applied Mathematics',
+
+  heroSubtitle: 'Winter Workshop 2027',
+  heroTitle: 'PDE and Applied Mathematics',
+  heroDescription: 'Join us for two days of research presentations in Machine Learning, Partial Differential Equations, and Applied Mathematics.',
+  dates: 'January 15-16, 2027',
+  location: 'Incheon, South Korea',
+
+  overview: 'The 2027 Winter Workshop on PDE and Applied Mathematics continues the <a href="2026/" style="color:var(--color-accent);">2026</a> and <a href="2024/" style="color:var(--color-accent);">2024</a> workshops. It will be held on January 15-16, 2027 in Incheon. More details will be announced soon.',
+
+  // 예: { day: 'Dec 31', year: '2026', title: 'Registration Deadline', text: 'Last day to register for the workshop' },
+  importantDates: [
+    { day: 'Jan 15-16', year: '2027', title: 'Workshop Dates', text: 'Two-day workshop in Incheon<br>Specific venue to be announced' },
+  ],
+
+  // 예:
+  // { nameKo: '홍길동 교수님', nameEn: 'Gildong Hong', affiliation: 'OO대학교 수학과',
+  //   title: 'Talk title', abstract: 'Abstract with math like $L^2$ ...' },
+  speakers: [],
+
+  programNote: '',
+  programBook: null, // 예: 'program.pdf' (파일을 2027 폴더에 올린 뒤)
+
+  // 예:
+  // { heading: 'Day 1 - January 11 (Mon)', blocks: [
+  //     { time: '12:50 - 13:00', event: 'Opening Remarks' },       // 좌장 없는 줄
+  //     { chair: 'Chair Name', items: [                             // 같은 좌장 세션
+  //         { time: '13:00 - 14:15', speaker: 'Name', affiliation: 'Univ', title: 'Talk', tag: 'Topic' },
+  //     ] },
+  //     { time: '18:00 -', event: 'Dinner' },
+  // ] },
+  program: [],
+
+  photos: [], // 예: { src: 'photo/group1.jpeg', caption: 'Group Photo 1' }
+
+  venue: { nameKo: '인천', nameEn: 'Incheon', details: ['Specific venue to be announced (추후 공지)'], mapUrl: '' },
+
+  organizers: [
+    { nameKo: '조성웅', nameEn: 'Sung Woong Cho', affiliation: '인하대학교<br>Inha University' },
+    { nameKo: '설윤창', nameEn: 'Yunchang Seol', affiliation: '전남대학교<br>Chonnam National University' },
+    { nameKo: '이재용', nameEn: 'Jaeyong Lee', affiliation: '중앙대학교<br>Chung-Ang University' },
+  ],
+  // 이메일은 @ 대신 [at] 으로 적습니다 (크롤링 방지).
+  contacts: [
+    { name: '조성웅', email: 'swcho95kr [at] inha.ac.kr' },
+    { name: '설윤창', email: 'ycseol [at] chonnam.ac.kr' },
+    { name: '이재용', email: 'jaeyong [at] cau.ac.kr' },
+  ],
+
+  logos: [],        // 예: { src: 'inha.png', alt: 'Inha University' } (로고 파일을 2027 폴더에 올린 뒤)
+  sponsorText: '인하대학교 · 전북대학교 G-LAMP',
+};
