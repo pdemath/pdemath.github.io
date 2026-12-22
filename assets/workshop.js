@@ -135,22 +135,16 @@ function __render() {
   if (W.sponsorText) $('footerSponsor').innerHTML = '<span class="sponsor-label">후원</span><span class="sponsor-list">' + esc(W.sponsorText) + '</span>';
   else $('footerSponsor').remove();
   $('footerCopyright').textContent = '© ' + W.year + ' ' + W.seriesName + '.';
-  // Registration tab (speaker / participant forms embedded in the page)
+  // Registration tab: one Google Form (speaker / participant is chosen inside the form)
   const R = W.registration || {};
   if ($('registrationContent')) {
-    if (!R.speakerForm && !R.participantForm) { $('registrationContent').innerHTML = tba('Registration will open soon.'); }
+    if (!R.form) { $('registrationContent').innerHTML = tba('Registration will open soon.'); }
     else {
       $('registrationContent').innerHTML =
-        (R.note ? '<p class="section-subtitle" style="text-align:center;margin-bottom:2rem;">' + esc(R.note) + '</p>' : '') +
-        '<div class="reg-grid">' +
-        (R.speakerForm ? '<button class="reg-card" data-form="speaker"><div class="reg-card-title">Speaker Registration</div><div class="reg-card-text">For invited speakers. Please submit your talk title and abstract.</div></button>' : '') +
-        (R.participantForm ? '<button class="reg-card" data-form="participant"><div class="reg-card-title">Participant Registration</div><div class="reg-card-text">For all other attendees.</div></button>' : '') +
-        '</div><div id="regFrameWrap"></div>';
-      document.querySelectorAll('.reg-card').forEach(btn => btn.addEventListener('click', () => {
-        document.querySelectorAll('.reg-card').forEach(b => b.classList.toggle('active', b === btn));
-        const url = btn.dataset.form === 'speaker' ? R.speakerForm : R.participantForm;
-        $('regFrameWrap').innerHTML = '<iframe class="reg-frame" src="' + url + (url.includes('?') ? '&' : '?') + 'embedded=true">Loading…</iframe>';
-      }));
+        (R.note ? '<p class="section-subtitle" style="text-align:center;margin-bottom:1.5rem;">' + esc(R.note) + '</p>' : '') +
+        '<p class="section-subtitle" style="text-align:center;margin-bottom:1.5rem;">강연자와 일반 참가자 모두 아래 양식으로 등록해 주세요.<br>Speakers and participants, please register using the form below.<br>' +
+        '<a href="' + R.form + '" target="_blank" rel="noopener" style="color:var(--color-accent);font-size:0.9rem;">양식이 보이지 않으면 여기를 눌러 주세요 (Open the form)</a></p>' +
+        '<iframe class="reg-frame" loading="lazy" src="' + R.form + (R.form.includes('?') ? '&' : '?') + 'embedded=true">Loading…</iframe>';
     }
   }
 }
