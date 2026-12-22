@@ -69,11 +69,10 @@ window.WORKSHOP = {
     },
   ],
 
-  // 등록: 강연자/참가자 구글 폼 + 승인된 강연 목록(구글 시트 Public 탭, CSV)
+  // 등록: 구글 폼 하나 (폼 안에서 강연자/참가자 선택) + 승인된 강연 목록(구글 시트 Public 탭, CSV)
   // 시트의 Responses 탭에서 Approved 체크 + Slot(D1-1 ~ D2-5) 선택 → 시간표/팝업/Speakers에 자동 반영 (최대 5분 지연)
   registration: {
-    speakerForm: 'https://docs.google.com/forms/d/e/1FAIpQLSf6xhe_THxFr491D7bRBugnDAF8lnEP5hUVcuHxfztFLyP_vg/viewform?usp=pp_url&entry.26784004=Speaker',
-    participantForm: 'https://docs.google.com/forms/d/e/1FAIpQLSf6xhe_THxFr491D7bRBugnDAF8lnEP5hUVcuHxfztFLyP_vg/viewform?usp=pp_url&entry.26784004=Participant',
+    form: 'https://docs.google.com/forms/d/e/1FAIpQLSf6xhe_THxFr491D7bRBugnDAF8lnEP5hUVcuHxfztFLyP_vg/viewform',
     approvedCsv: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSKOEXUrxNnF8F8kzEfA9ECwQBOJWCu6HuwIoA2_DR3TLVA9TzMjShmyjvnLhlnaUTs5E6ax8m_cXtB/pub?gid=1491366729&single=true&output=csv',
     note: '',
   },
