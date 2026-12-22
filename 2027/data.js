@@ -46,7 +46,7 @@ window.WORKSHOP = {
   venue: { nameKo: '인천', nameEn: 'Incheon', details: ['Specific venue to be announced (추후 공지)'], mapUrl: '' },
 
   organizers: [
-    { nameKo: '이명수', nameEn: 'Myungsu Lee', affiliation: '전북대학교<br>Jeonbuk National University' },
+    { nameKo: '이명수', nameEn: 'Myeong-Su Lee', affiliation: '전북대학교<br>Jeonbuk National University' },
     { nameKo: '조성웅', nameEn: 'Sung Woong Cho', affiliation: '인하대학교<br>Inha University' },
     { nameKo: '설윤창', nameEn: 'Yunchang Seol', affiliation: '전남대학교<br>Chonnam National University' },
     { nameKo: '이재용', nameEn: 'Jaeyong Lee', affiliation: '중앙대학교<br>Chung-Ang University' },
