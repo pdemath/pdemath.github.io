@@ -367,7 +367,7 @@ window.WORKSHOP = {
     },
     {
       "nameKo": "이명수",
-      "nameEn": "Myungsu Lee",
+      "nameEn": "Myeong-Su Lee",
       "affiliation": "KAIST"
     }
   ],
