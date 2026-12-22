@@ -13,23 +13,21 @@
   <!-- Main page = current workshop. Content comes from 2027/data.js. Edit that file, not this one. -->
   <nav id="nav">
     <div class="nav-container">
-      <a href="#hero" class="nav-logo" id="navLogo"></a>
+      <a href="#home" class="nav-logo" id="navLogo"></a>
       <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#overview">Overview</a></li>
-        <li><a href="#dates">Dates</a></li>
-        <li><a href="#speakers">Speakers</a></li>
-        <li><a href="#program">Program</a></li>
-        <li><a href="#photos">Photos</a></li>
-        <li><a href="#venue">Venue</a></li>
-        <li><a href="#organizers">Organizers</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#home" data-view="home">Home</a></li>
+        <li><a href="#dates" data-view="dates">Dates</a></li>
+        <li><a href="#speakers" data-view="speakers">Speakers</a></li>
+        <li><a href="#program" data-view="program">Program</a></li>
+        <li><a href="#photos" data-view="photos">Photos</a></li>
+        <li><a href="#venue" data-view="venue">Venue</a></li>
         <li><a href="previous.html">Previous</a></li>
       </ul>
     </div>
   </nav>
 
-  <section id="hero">
+  <section id="hero" data-views="home">
     <div class="hero-overlay"></div>
     <div class="hero-container">
       <div class="hero-content">
@@ -48,21 +46,21 @@
     </div>
   </section>
 
-  <section id="overview"><div class="section-container"><div class="section-header">
+  <section id="overview" data-views="home"><div class="section-container"><div class="section-header">
     <h2 class="section-title">About the Workshop</h2><p class="section-subtitle" id="overviewText"></p>
   </div></div></section>
 
-  <section id="dates"><div class="section-container">
+  <section id="dates" data-views="dates"><div class="section-container">
     <div class="section-header"><h2 class="section-title">Important Dates</h2></div>
     <div class="timeline" id="timeline"></div>
   </div></section>
 
-  <section id="speakers"><div class="section-container">
+  <section id="speakers" data-views="speakers"><div class="section-container">
     <div class="section-header"><h2 class="section-title">Invited Speakers</h2></div>
     <div class="speakers-grid" id="speakersGrid"></div>
   </div></section>
 
-  <section id="program"><div class="section-container">
+  <section id="program" data-views="program"><div class="section-container">
     <div class="section-header">
       <h2 class="section-title">Program Schedule</h2>
       <p class="section-subtitle" id="programNote"></p>
@@ -71,7 +69,7 @@
     <div id="programDays"></div>
   </div></section>
 
-  <section id="photos"><div class="section-container">
+  <section id="photos" data-views="photos"><div class="section-container">
     <div class="section-header"><h2 class="section-title">Photos</h2><p class="section-subtitle">Memorable moments from the workshop</p></div>
     <div class="photo-gallery" id="photoGallery"></div>
   </div></section>
@@ -86,20 +84,16 @@
     </div>
   </div>
 
-  <section id="venue"><div class="section-container">
+  <section id="venue" data-views="venue"><div class="section-container">
     <div class="section-header"><h2 class="section-title">Venue</h2></div>
     <div class="venue-content" id="venueContent"></div>
   </div></section>
 
-  <section id="organizers"><div class="section-container">
+  <section id="organizers" data-views="home"><div class="section-container">
     <div class="section-header"><h2 class="section-title">Organizers</h2></div>
     <div class="organizers-grid" id="organizersGrid"></div>
   </div></section>
 
-  <section id="contact"><div class="section-container">
-    <div class="section-header"><h2 class="section-title">Contact</h2></div>
-    <div class="contact-content" id="contactContent"></div>
-  </div></section>
 
   <div id="modals"></div>
 
@@ -108,7 +102,7 @@
       <div class="footer-logos" id="footerLogos"></div>
       <div class="footer-sponsor" id="footerSponsor"></div>
       <div class="footer-links">
-        <a href="#overview">Overview</a><a href="#speakers">Speakers</a><a href="#program">Program</a><a href="#contact">Contact</a><a href="previous.html">Previous Workshops</a>
+        <a href="#home">Home</a><a href="#speakers">Speakers</a><a href="#program">Program</a><a href="#venue">Venue</a><a href="previous.html">Previous Workshops</a>
       </div>
       <div class="footer-copyright" id="footerCopyright"></div>
     </div>
