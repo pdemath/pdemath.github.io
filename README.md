@@ -24,3 +24,13 @@
 2. 메인 `index.html`에서 `2027/` 두 곳을 `2028/`로 변경 (EDITION_BASE, data.js 경로)
 3. `2024/index.html`을 `2027/index.html`로 복사 (2027 페이지를 아카이브로 전환)
 4. `previous.html`에 2027 카드 추가
+
+## 등록 (Registration 탭) - 관리자용
+- 등록 폼: https://docs.google.com/forms/d/1QosiITD0O2PFsH04ok3gEGStX4J1WLUZa-y9NNwKfaY/edit (kin3573@gmail.com 소유)
+- 응답 시트: https://docs.google.com/spreadsheets/d/13VxrAKwNc8twSSCSDJX1-M_TQlm5KjGaL6G4D1ZFaH4/edit
+  - `Responses` 탭: 모든 신청자 (이메일 포함, 비공개)
+  - `Public` 탭: 승인된 강연만 자동으로 모임 (이름, 소속, 제목, 초록, 슬롯. 이메일 없음). 이 탭만 웹에 게시됨.
+- 승인 방법: Responses 탭에서 해당 줄의 **Approved** 체크 + **Slot** 선택
+  - Slot: D1-1~D1-4 (첫날 발표 1~4), D2-1~D2-5 (둘째 날 발표 1~5)
+  - 약 5분 뒤 홈페이지 시간표, 팝업, Speakers 탭에 자동 반영
+- 승인 취소: 체크 해제 (5분 뒤 홈페이지에서 사라짐)
