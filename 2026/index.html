@@ -1,0 +1,2188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="2026 Winter Workshop on PDE and Applied Mathematics - January 12-14, 2026 at Chonnam National University">
+  <title>2026 Winter Workshop on PDE and Applied Mathematics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* CSS Variables */
+    :root {
+      /* Primary - Soft Gray */
+      --color-primary: #f5f6f8;
+      --color-primary-light: #fafbfc;
+      --color-primary-dark: #e8eaed;
+
+      /* Accent - Mathematical Blue */
+      --color-accent: #2563eb;
+      --color-accent-light: #60a5fa;
+      --color-accent-muted: #1e40af;
+
+      /* Secondary - Cool Gray */
+      --color-secondary: #6b7280;
+      --color-secondary-light: #9ca3af;
+
+      /* Background */
+      --bg-dark: #f5f6f8;
+      --bg-card: rgba(229, 231, 235, 0.6);
+      --bg-glass: rgba(37, 99, 235, 0.04);
+
+      /* Text */
+      --text-primary: #1f2937;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+
+      /* Subtle Glow */
+      --glow-soft: rgba(37, 99, 235, 0.1);
+      --glow-accent: rgba(37, 99, 235, 0.18);
+    }
+
+    /* Reset and Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #f5f6f8 0%, #e8eaed 50%, #f5f6f8 100%);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.5rem 2rem;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    nav.scrolled {
+      padding: 1rem 2rem;
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--color-accent-light);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    #hero {
+      height: 550px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      margin-top: 80px;
+      background-image: url('Image_workshop.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(0, 0, 0, 0.65) 0%,
+        rgba(0, 0, 0, 0.5) 50%,
+        rgba(0, 0, 0, 0.65) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Hero Content */
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-subtitle {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-description {
+      font-size: 1.15rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 1.05rem;
+    }
+
+    .meta-icon {
+      width: 20px;
+      height: 20px;
+      color: #60a5fa;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.25);
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.35);
+      background: linear-gradient(135deg, #60a5fa, #2563eb);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      padding: 14px 32px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(37, 99, 235, 0.06);
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    /* Section Base Styles */
+    section {
+      padding: 6rem 2rem;
+      position: relative;
+    }
+
+    .section-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Overview Section */
+    #overview {
+      background: rgba(233, 236, 239, 0.4);
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .info-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+      border-color: rgba(37, 99, 235, 0.3);
+    }
+
+    .info-card-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--color-accent), var(--color-accent-muted));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: 1.5rem;
+    }
+
+    .info-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .info-card p {
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* Important Dates Section */
+    .timeline {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .timeline-date {
+      flex-shrink: 0;
+      width: 180px;
+      text-align: right;
+    }
+
+    .timeline-date-day {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--color-accent-light);
+    }
+
+    .timeline-date-month {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .timeline-content {
+      flex: 1;
+      background: var(--bg-glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .timeline-content::before {
+      content: '';
+      position: absolute;
+      left: -8px;
+      top: 1.5rem;
+      width: 16px;
+      height: 16px;
+      background: var(--color-accent);
+      border-radius: 50%;
+      border: 3px solid #f5f6f8;
+    }
+
+    .timeline-content h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .timeline-content p {
+      color: var(--text-secondary);
+    }
+
+    /* Speakers Section */
+    #speakers {
+      background: rgba(233, 236, 239, 0.4);
+    }
+
+    .speakers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .speaker-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .speaker-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+      border-color: rgba(37, 99, 235, 0.3);
+      background: rgba(255, 255, 255, 1);
+    }
+
+    .speaker-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .speaker-name-en {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .speaker-affiliation {
+      color: var(--color-accent-light);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .speaker-topic {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      font-style: italic;
+      line-height: 1.6;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .speaker-title {
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.5;
+      margin-bottom: 0.75rem;
+    }
+
+    .btn-abstract {
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--color-accent);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .btn-abstract:hover {
+      background: rgba(37, 99, 235, 0.18);
+      transform: translateY(-1px);
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 16px;
+      max-width: 800px;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 2.5rem;
+      position: relative;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+      animation: modalFadeIn 0.3s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(0, 0, 0, 0.05);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      color: var(--text-secondary);
+    }
+
+    .modal-close:hover {
+      background: rgba(0, 0, 0, 0.1);
+      color: var(--text-primary);
+    }
+
+    .modal-speaker-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .modal-speaker-name-en {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-speaker-affiliation {
+      color: var(--color-accent-light);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .modal-abstract {
+      color: var(--text-secondary);
+      line-height: 1.8;
+      font-size: 1rem;
+      text-align: justify;
+    }
+
+    /* Program Section */
+    .program-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--bg-glass);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-secondary);
+      padding: 12px 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: rgba(37, 99, 235, 0.5);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--color-accent), var(--color-accent-muted));
+      color: white;
+      border-color: transparent;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .schedule-table {
+      background: var(--bg-glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .schedule-table th,
+    .schedule-table td {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      vertical-align: middle;
+    }
+
+    .schedule-table tr:last-child th,
+    .schedule-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .schedule-table tbody tr:hover {
+      background: rgba(37, 99, 235, 0.05);
+    }
+
+    .schedule-table tbody tr.chair-yunchang:hover {
+      background: rgba(59, 130, 246, 0.15);
+    }
+    .schedule-table tbody tr.chair-yeachan:hover {
+      background: rgba(16, 185, 129, 0.15);
+    }
+    .schedule-table tbody tr.chair-jaesung:hover {
+      background: rgba(249, 115, 22, 0.15);
+    }
+    .schedule-table tbody tr.chair-junho:hover {
+      background: rgba(139, 92, 246, 0.15);
+    }
+    .schedule-table tbody tr.chair-myungsu:hover {
+      background: rgba(236, 72, 153, 0.15);
+    }
+
+    .schedule-header {
+      background: rgba(37, 99, 235, 0.08);
+    }
+
+    .schedule-header th {
+      padding: 1rem 1.5rem;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      text-align: left;
+    }
+
+    .schedule-time {
+      padding: 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--color-accent-light);
+      font-weight: 500;
+      font-size: 0.95rem;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      width: 180px;
+    }
+
+    .schedule-chair {
+      padding: 1.5rem 1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      width: 140px;
+      text-align: center;
+    }
+
+    .schedule-event {
+      padding: 1.5rem;
+      color: var(--text-secondary);
+    }
+
+    .schedule-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(96, 165, 250, 0.1));
+      color: var(--color-accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-top: 8px;
+      border: 1px solid rgba(37, 99, 235, 0.2);
+    }
+
+    .schedule-event.special {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Chair Colors */
+    .chair-yunchang {
+      background: rgba(59, 130, 246, 0.08);
+    }
+    .chair-yeachan {
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .chair-jaesung {
+      background: rgba(249, 115, 22, 0.08);
+    }
+    .chair-junho {
+      background: rgba(139, 92, 246, 0.08);
+    }
+    .chair-myungsu {
+      background: rgba(236, 72, 153, 0.08);
+    }
+
+    /* Photo Gallery Section */
+    #photos {
+      background: rgba(233, 236, 239, 0.4);
+    }
+
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .photo-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      aspect-ratio: 4/3;
+    }
+
+    .photo-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .photo-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .photo-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+      padding: 2rem 1rem 1rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .photo-item:hover .photo-overlay {
+      opacity: 1;
+    }
+
+    .photo-caption {
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* Photo Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 3000;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 90vw;
+      max-height: 90vh;
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      padding: 0.5rem;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox-close:hover {
+      opacity: 0.7;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      padding: 1rem;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .lightbox-nav:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .lightbox-prev {
+      left: -60px;
+    }
+
+    .lightbox-next {
+      right: -60px;
+    }
+
+    .lightbox-caption {
+      text-align: center;
+      color: white;
+      margin-top: 1rem;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .lightbox-nav {
+        display: none;
+      }
+
+      .photo-gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Venue Section */
+    #venue {
+      background: rgba(233, 236, 239, 0.4);
+    }
+
+    .venue-content {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 12px;
+      padding: 3rem;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .venue-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .venue-detail {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .venue-note {
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 0.95rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    /* Organizers Section */
+    .organizers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .organizer-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .organizer-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+      border-color: rgba(37, 99, 235, 0.3);
+      background: rgba(255, 255, 255, 1);
+    }
+
+    .organizer-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .organizer-name-en {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .organizer-affiliation {
+      color: var(--color-accent-light);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* Contact Section */
+    #contact {
+      background: rgba(233, 236, 239, 0.4);
+    }
+
+    .contact-content {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 12px;
+      padding: 3rem;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .contact-info {
+      margin-bottom: 2rem;
+    }
+
+    .contact-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .contact-title {
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-email {
+      display: inline-block;
+      color: var(--color-accent);
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 0.75rem 1.5rem;
+      background: rgba(37, 99, 235, 0.1);
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      margin-bottom: 2rem;
+    }
+
+    .contact-email:hover {
+      background: rgba(37, 99, 235, 0.18);
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      background: #ffffff;
+      padding: 3rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-logo-item {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-logo-item img {
+      height: 60px;
+      width: auto;
+      object-fit: contain;
+      opacity: 0.85;
+      transition: opacity 0.3s ease;
+    }
+
+    .footer-logo-item img:hover {
+      opacity: 1;
+    }
+
+    .footer-sponsor {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.06), rgba(139, 92, 246, 0.06));
+      border-radius: 8px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .sponsor-label {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--color-accent);
+      padding: 4px 12px;
+      background: rgba(37, 99, 235, 0.1);
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .sponsor-list {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--color-accent-light);
+    }
+
+    .footer-copyright {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      #hero {
+        height: 500px;
+        margin-top: 70px;
+      }
+
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .hero-description {
+        font-size: 1.05rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .nav-links.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.98);
+        padding: 2rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-links.mobile-open a {
+        color: var(--text-primary);
+        padding: 0.5rem 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      #hero {
+        height: 450px;
+        margin-top: 60px;
+      }
+
+      .hero-title {
+        font-size: 1.85rem;
+      }
+
+      .hero-description {
+        font-size: 0.95rem;
+      }
+
+      .hero-subtitle {
+        font-size: 0.85rem;
+      }
+
+      .meta-item {
+        font-size: 0.9rem;
+      }
+
+      .hero-container {
+        padding: 1.5rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .timeline-item {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .timeline-date {
+        width: 100%;
+        text-align: left;
+      }
+
+      .timeline-content::before {
+        left: 0;
+        top: -8px;
+      }
+
+      .schedule-table {
+        display: block;
+      }
+
+      .schedule-table thead {
+        display: none;
+      }
+
+      .schedule-table tbody,
+      .schedule-table tr {
+        display: block;
+      }
+
+      .schedule-table tr {
+        margin-bottom: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 1rem;
+      }
+
+      .schedule-table td {
+        display: block;
+        border-bottom: none;
+      }
+
+      .schedule-time {
+        border-right: none;
+        padding: 0.75rem 1rem;
+        width: auto;
+      }
+
+      .schedule-chair {
+        border-right: none;
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+        width: auto;
+        text-align: left;
+      }
+
+      .schedule-chair:empty {
+        display: none;
+      }
+
+      .schedule-event {
+        padding: 0.75rem 1rem;
+      }
+
+      section {
+        padding: 4rem 1.5rem;
+      }
+
+      .contact-content,
+      .venue-content {
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav id="nav">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">PDEMATH 2026</a>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#dates">Dates</a></li>
+        <li><a href="#speakers">Speakers</a></li>
+        <li><a href="#program">Program</a></li>
+        <li><a href="#photos">Photos</a></li>
+        <li><a href="#venue">Venue</a></li>
+        <li><a href="#organizers">Organizers</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="../previous.html">Previous</a></li>
+        <li><a href="../">Home</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-container">
+      <div class="hero-content">
+        <p class="hero-subtitle">Winter Workshop 2026</p>
+        <h1 class="hero-title">PDE and Applied Mathematics</h1>
+        <p class="hero-description">Join us for three days of cutting-edge research presentations in Machine Learning, Partial Differential Equations, and Applied Mathematics.</p>
+
+        <div class="hero-meta">
+          <div class="meta-item">
+            <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+            <span>January 12-14, 2026</span>
+          </div>
+          <div class="meta-item">
+            <svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            <span>Chonnam National University, Gwangju</span>
+          </div>
+        </div>
+
+        <div class="hero-buttons">
+          <a href="#program" class="btn-primary">View Program</a>
+          <a href="#speakers" class="btn-secondary" style="background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.3);">Invited Speakers</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview Section -->
+  <section id="overview">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">About the Workshop</h2>
+        <p class="section-subtitle">In this three-day workshop, 13 invited speakers will present their recent research results in the fields of Machine Learning, Partial Differential Equations (PDE), and Applied Mathematics.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Important Dates Section -->
+  <section id="dates">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Important Dates</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-date">
+            <div class="timeline-date-day">Dec 31</div>
+            <div class="timeline-date-month">2025</div>
+          </div>
+          <div class="timeline-content">
+            <h3>Registration Deadline</h3>
+            <p>Last day to register for the workshop</p>
+          </div>
+        </div>
+
+        <div class="timeline-item animate-on-scroll">
+          <div class="timeline-date">
+            <div class="timeline-date-day">Jan 12-14</div>
+            <div class="timeline-date-month">2026</div>
+          </div>
+          <div class="timeline-content">
+            <h3>Workshop Dates</h3>
+            <p>Three-day workshop at Chonnam National University<br>
+            Day 1: Machine Learning<br>
+            Day 2: Operator Learning, PINNs<br>
+            Day 3: Approximation Theory, Applied Mathematics</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Speakers Section -->
+  <section id="speakers">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Invited Speakers</h2>
+      </div>
+
+      <div class="speakers-grid">
+        <div class="speaker-card animate-on-scroll stagger-1">
+          <div class="speaker-name">고준혁 박사님</div>
+          <div class="speaker-name-en">Joon-Hyuk Ko</div>
+          <div class="speaker-affiliation">고등과학원 AI기초과학센터</div>
+          <div class="speaker-title">Effective training of neural ordinary differential equations for data-driven discovery of chaotic dynamics</div>
+          <button class="btn-abstract" onclick="openModal('modal-ko')">View Abstract</button>
+        </div>
+
+        <div class="speaker-card animate-on-scroll stagger-2">
+          <div class="speaker-name">박예찬 교수님</div>
+          <div class="speaker-name-en">Yeachan Park</div>
+          <div class="speaker-affiliation">세종대학교 수학통계학과</div>
+          <div class="speaker-title">Do Language Models Understand Math?</div>
+          <button class="btn-abstract" onclick="openModal('modal-park-yc')">View Abstract</button>
+        </div>
+
+        <div class="speaker-card animate-on-scroll stagger-3">
+          <div class="speaker-name">박혁주 박사님</div>
+          <div class="speaker-name-en">Hyeokjoo Park</div>
+          <div class="speaker-affiliation">연세대학교 계산과학공학과</div>
+          <div class="speaker-title">Virtual Element Method: Basic Concepts, Implementation, and Applications</div>
+          <button class="btn-abstract" onclick="openModal('modal-park-hj')">View Abstract</button>
+        </div>
+
+        <div class="speaker-card animate-on-scroll stagger-4">
+          <div class="speaker-name">손성준 박사님</div>
+          <div class="speaker-name-en">Sung-Jun Son</div>
+          <div class="speaker-affiliation">포항공과대학교 CM2LA</div>
+          <div class="speaker-title">A Physics-Informed Neural Particle Method for the Spatially Homogeneous Landau Equation</div>
+          <button class="btn-abstract" onclick="openModal('modal-son')">View Abstract</button>
+        </div>
+
+        <div class="speaker-card animate-on-scroll stagger-1">
+          <div class="speaker-name">송창훈 박사님</div>
+          <div class="speaker-name-en">Changhoon Song</div>
+          <div class="speaker-affiliation">서울대학교</div>
+          <div class="speaker-title">Sobolev approximation of deep ReLU network in log-weighted Barron space</div>
+          <button class="btn-abstract" onclick="openModal('modal-song')">View Abstract</button>
+        </div>
+
+        <div class="speaker-card animate-on-scroll stagger-2">
+          <div class="speaker-name">이명수 박사님</div>
+          <div class="speaker-name-en">Myeong-Su Lee</div>
+          <div class="speaker-affiliation">서울대학교</div>
+          <div class="speaker-title">Theory-guided weighted L² loss for solving BGK model via Physics-informed Neural Networks</div>
+          <button class="btn-abstract" onclick="openModal('modal-lee-ms')">View Abstract</button>
+        </div>
+
+        <div class="speaker-card animate-on-scroll stagger-3">
+          <div class="speaker-name">이재용 교수님</div>
+          <div class="speaker-name-en">Jaeyong Lee</div>
+          <div class="speaker-affiliation">중앙대학교 AI학과</div>
+          <div class="speaker-title">Extending Neural Operators: From Physics-Informed Learning to Numerical Integration Frameworks</div>
+          <button class="btn-abstract" onclick="openModal('modal-lee-jy')">View Abstract</button>
+        </div>
+
+        <div class="speaker-card animate-on-scroll stagger-4">
+          <div class="speaker-name">이현우 박사님</div>
+          <div class="speaker-name-en">Hyunwoo Lee</div>
+          <div class="speaker-affiliation">고등과학원 AI기초과학센터</div>
+          <div class="speaker-title">Beyond Gaussian Initializations: Signal Preserving Weight Initialization for Odd-Sigmoid Activations</div>
+          <button class="btn-abstract" onclick="openModal('modal-lee-hw')">View Abstract</button>
+        </div>
+
+        <div class="speaker-card animate-on-scroll stagger-1">
+          <div class="speaker-name">임동영 교수님</div>
+          <div class="speaker-name-en">Dong-Young Lim</div>
+          <div class="speaker-affiliation">울산과학기술원</div>
+          <div class="speaker-title">Recent Advances in Stochastic Gradient Langevin Dynamics for Stochastic Optimization</div>
+          <button class="btn-abstract" onclick="openModal('modal-lim')">View Abstract</button>
+        </div>
+
+        <div class="speaker-card animate-on-scroll stagger-2">
+          <div class="speaker-name">임하빈 박사님</div>
+          <div class="speaker-name-en">Habin Yim</div>
+          <div class="speaker-affiliation">전남대학교</div>
+          <div class="speaker-title">The dynamics of vortices</div>
+          <button class="btn-abstract" onclick="openModal('modal-yim')">View Abstract</button>
+        </div>
+
+        <div class="speaker-card animate-on-scroll stagger-3">
+          <div class="speaker-name">장용석 교수님</div>
+          <div class="speaker-name-en">Yongseok Jang</div>
+          <div class="speaker-affiliation">전남대학교</div>
+          <div class="speaker-title">Numerical solutions to viscoelastic model problems</div>
+          <button class="btn-abstract" onclick="openModal('modal-jang')">View Abstract</button>
+        </div>
+
+        <div class="speaker-card animate-on-scroll stagger-4">
+          <div class="speaker-name">조남경 교수님</div>
+          <div class="speaker-name-en">Namkyeong Cho</div>
+          <div class="speaker-affiliation">가천대학교 금융 빅데이터학부</div>
+          <div class="speaker-title">Representation of the solution of fractional Schrödinger equations with a shallow neural network</div>
+          <button class="btn-abstract" onclick="openModal('modal-cho-nk')">View Abstract</button>
+        </div>
+
+        <div class="speaker-card animate-on-scroll stagger-1">
+          <div class="speaker-name">조성웅 교수님</div>
+          <div class="speaker-name-en">Sung Woong Cho</div>
+          <div class="speaker-affiliation">인하대학교 데이터사이언스학과</div>
+          <div class="speaker-title">Operator Learning for PDE Inverse Problems and Time-Dependent Dynamics on Irregular Grids</div>
+          <button class="btn-abstract" onclick="openModal('modal-cho-sw')">View Abstract</button>
+        </div>
+
+        <div class="speaker-card animate-on-scroll stagger-2">
+          <div class="speaker-name">최재웅 교수님</div>
+          <div class="speaker-name-en">Jaewoong Choi</div>
+          <div class="speaker-affiliation">성균관대학교 통계학과</div>
+          <div class="speaker-title">Generative Modeling via Neural Optimal Transport</div>
+          <button class="btn-abstract" onclick="openModal('modal-choi-jw')">View Abstract</button>
+        </div>
+
+        <div class="speaker-card animate-on-scroll stagger-3">
+          <div class="speaker-name">최준호 박사님</div>
+          <div class="speaker-name-en">Junho Choi</div>
+          <div class="speaker-affiliation">카이스트</div>
+          <div class="speaker-title">Why does my machine learning method fail to solve PDEs?</div>
+          <button class="btn-abstract" onclick="openModal('modal-choi-jh')">View Abstract</button>
+        </div>
+
+        <div class="speaker-card animate-on-scroll stagger-4">
+          <div class="speaker-name">황규영 박사님</div>
+          <div class="speaker-name-en">Gyuyoung Hwang</div>
+          <div class="speaker-affiliation">IBS</div>
+          <div class="speaker-title">Forward and Inverse problems in Coupled oscillator systems</div>
+          <button class="btn-abstract" onclick="openModal('modal-hwang')">View Abstract</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program Section -->
+  <section id="program">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Program Schedule</h2>
+        <p class="section-subtitle">Each invited talk is 1 hour in duration</p>
+        <div style="margin-top: 1.5rem;">
+          <a href="2026PDEMATH.pdf" download class="btn-primary" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+            </svg>
+            Download Program Book
+          </a>
+        </div>
+      </div>
+
+      <!-- Day 1 -->
+      <div style="margin-bottom: 3rem;">
+        <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--text-primary); text-align: center;">Day 1 - January 12 (Mon) - Machine Learning</h3>
+        <table class="schedule-table">
+          <thead>
+            <tr class="schedule-header">
+              <th>Time</th>
+              <th>Chair</th>
+              <th>Program</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="chair-yunchang">
+              <td class="schedule-time">12:50 - 13:00</td>
+              <td class="schedule-chair" rowspan="5">Yunchang Seol</td>
+              <td class="schedule-event special">Opening Remarks</td>
+            </tr>
+            <tr class="chair-yunchang">
+              <td class="schedule-time">13:00 - 14:15</td>
+              <td class="schedule-event"><strong>Junho Choi</strong> (KAIST)<br>Why does my machine learning method fail to solve PDEs?<br><span class="schedule-tag">SciML / Opening</span></td>
+            </tr>
+            <tr class="chair-yunchang">
+              <td class="schedule-time">14:15 - 15:30</td>
+              <td class="schedule-event"><strong>Yeachan Park</strong> (세종대학교)<br>Do Language Models Understand Math?<br><span class="schedule-tag">LLM & Math</span></td>
+            </tr>
+            <tr class="chair-yunchang">
+              <td class="schedule-time">15:30 - 16:45</td>
+              <td class="schedule-event"><strong>Dong-Young Lim</strong> (UNIST)<br>Recent Advances in Stochastic Gradient Langevin Dynamics (SGLD)<br><span class="schedule-tag">Deep learning theory</span></td>
+            </tr>
+            <tr class="chair-yunchang">
+              <td class="schedule-time">16:45 - 18:00</td>
+              <td class="schedule-event"><strong>Hyunwoo Lee</strong> (KIAS)<br>Beyond Gaussian Initializations: Signal Preserving Weight Initialization<br><span class="schedule-tag">Deep learning theory</span></td>
+            </tr>
+            <tr>
+              <td class="schedule-time">18:00 -</td>
+              <td class="schedule-chair"></td>
+              <td class="schedule-event special">Dinner</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Day 2 -->
+      <div style="margin-bottom: 3rem;">
+        <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--text-primary); text-align: center;">Day 2 - January 13 (Tue) - Operator Learning, PINNs</h3>
+        <table class="schedule-table">
+          <thead>
+            <tr class="schedule-header">
+              <th>Time</th>
+              <th>Chair</th>
+              <th>Program</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="chair-yeachan">
+              <td class="schedule-time">09:30 - 10:45</td>
+              <td class="schedule-chair" rowspan="2">Yeachan Park</td>
+              <td class="schedule-event"><strong>Joon-Hyuk Ko</strong> (KIAS)<br>Effective training of neural ODEs for data-driven discovery of chaotic dynamics<br><span class="schedule-tag">Neural ODE</span></td>
+            </tr>
+            <tr class="chair-yeachan">
+              <td class="schedule-time">10:45 - 12:00</td>
+              <td class="schedule-event"><strong>Myeong-Su Lee</strong> (서울대학교)<br>Theory-guided weighted L2 loss for solving BGK model via PINNs<br><span class="schedule-tag">PINNs</span></td>
+            </tr>
+            <tr>
+              <td class="schedule-time">12:00 - 13:00</td>
+              <td class="schedule-chair"></td>
+              <td class="schedule-event special">Lunch & Photo</td>
+            </tr>
+            <tr class="chair-jaesung">
+              <td class="schedule-time">13:00 - 14:15</td>
+              <td class="schedule-chair" rowspan="4">Jaesung Choi</td>
+              <td class="schedule-event"><strong>Sung Woong Cho</strong> (인하대학교)<br>Operator Learning for PDE Inverse Problems and Time-Dependent Dynamics on Irregular Grids<br><span class="schedule-tag">Operator Learning</span></td>
+            </tr>
+            <tr class="chair-jaesung">
+              <td class="schedule-time">14:15 - 15:30</td>
+              <td class="schedule-event"><strong>Sung-Jun Son</strong> (POSTECH)<br>A Physics-Informed Neural Particle Method for the Spatially Homogeneous Landau Equation<br><span class="schedule-tag">PINNs / Particle</span></td>
+            </tr>
+            <tr class="chair-jaesung">
+              <td class="schedule-time">15:30 - 16:45</td>
+              <td class="schedule-event"><strong>Gyuyoung Hwang</strong> (IBS)<br>Forward and Inverse problems in Coupled oscillator systems<br><span class="schedule-tag">PINNs / Dynamics</span></td>
+            </tr>
+            <tr class="chair-jaesung">
+              <td class="schedule-time">16:45 - 18:00</td>
+              <td class="schedule-event"><strong>Jaeyong Lee</strong> (중앙대학교)<br>Extending Neural Operators: From Physics-Informed Learning to Numerical Integration Frameworks<br><span class="schedule-tag">Operator Learning</span></td>
+            </tr>
+            <tr>
+              <td class="schedule-time">18:00 -</td>
+              <td class="schedule-chair"></td>
+              <td class="schedule-event special">Banquet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Day 3 -->
+      <div style="margin-bottom: 3rem;">
+        <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--text-primary); text-align: center;">Day 3 - January 14 (Wed) - Approximation Theory, Applied Mathematics</h3>
+        <table class="schedule-table">
+          <thead>
+            <tr class="schedule-header">
+              <th>Time</th>
+              <th>Chair</th>
+              <th>Program</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="chair-junho">
+              <td class="schedule-time">09:30 - 10:45</td>
+              <td class="schedule-chair" rowspan="2">Junho Choi</td>
+              <td class="schedule-event"><strong>Namkyeong Cho</strong> (가천대학교)<br>Representation of the solution of fractional Schrödinger equations with a shallow neural network<br><span class="schedule-tag">Approximation theory</span></td>
+            </tr>
+            <tr class="chair-junho">
+              <td class="schedule-time">10:45 - 12:00</td>
+              <td class="schedule-event"><strong>Changhoon Song</strong> (서울대학교)<br>Sobolev approximation of deep ReLU network in log-weighted Barron space<br><span class="schedule-tag">Approximation theory</span></td>
+            </tr>
+            <tr>
+              <td class="schedule-time">12:00 - 13:00</td>
+              <td class="schedule-chair"></td>
+              <td class="schedule-event special">Lunch</td>
+            </tr>
+            <tr class="chair-myungsu">
+              <td class="schedule-time">13:00 - 14:15</td>
+              <td class="schedule-chair" rowspan="4">Myungsu Lee</td>
+              <td class="schedule-event"><strong>Jaewoong Choi</strong> (성균관대학교)<br>Generative Modeling via Neural Optimal Transport<br><span class="schedule-tag">Optimal Transport</span></td>
+            </tr>
+            <tr class="chair-myungsu">
+              <td class="schedule-time">14:15 - 15:30</td>
+              <td class="schedule-event"><strong>Hyeokjoo Park</strong> (연세대학교)<br>Virtual Element Method: Basic Concepts, Implementation, and Applications<br><span class="schedule-tag">Numerical Method</span></td>
+            </tr>
+            <tr class="chair-myungsu">
+              <td class="schedule-time">15:30 - 16:45</td>
+              <td class="schedule-event"><strong>Habin Yim</strong> (전남대학교)<br>The dynamics of vortices<br><span class="schedule-tag">Fluid Dynamics</span></td>
+            </tr>
+            <tr class="chair-myungsu">
+              <td class="schedule-time">16:45 - 18:00</td>
+              <td class="schedule-event"><strong>Yongseok Jang</strong> (전남대학교)<br>Numerical solutions to viscoelastic model problems<br><span class="schedule-tag">Numerical Method</span></td>
+            </tr>
+            <tr>
+              <td class="schedule-time">18:00 -</td>
+              <td class="schedule-chair"></td>
+              <td class="schedule-event special">Closing & Dinner</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photos Section -->
+  <section id="photos">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Photos</h2>
+        <p class="section-subtitle">Memorable moments from the workshop</p>
+      </div>
+
+      <div class="photo-gallery">
+        <div class="photo-item" onclick="openLightbox(0)">
+          <img src="photo/2026_workshop_group_photo1.jpeg" alt="Group Photo 1">
+          <div class="photo-overlay">
+            <div class="photo-caption">Group Photo 1</div>
+          </div>
+        </div>
+        <div class="photo-item" onclick="openLightbox(1)">
+          <img src="photo/2026_workshop_group_photo2.jpeg" alt="Group Photo 2">
+          <div class="photo-overlay">
+            <div class="photo-caption">Group Photo 2</div>
+          </div>
+        </div>
+        <div class="photo-item" onclick="openLightbox(2)">
+          <img src="photo/2026_workshop_group_photo3.jpeg" alt="Group Photo 3">
+          <div class="photo-overlay">
+            <div class="photo-caption">Group Photo 3</div>
+          </div>
+        </div>
+        <div class="photo-item" onclick="openLightbox(3)">
+          <img src="photo/2026_workshop_group_photo4.jpeg" alt="Group Photo 4">
+          <div class="photo-overlay">
+            <div class="photo-caption">Group Photo 4</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Lightbox -->
+  <div class="lightbox" id="photoLightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightboxForce()">&times;</button>
+      <button class="lightbox-nav lightbox-prev" onclick="changePhoto(-1)">&#10094;</button>
+      <img id="lightboxImage" src="" alt="Photo">
+      <button class="lightbox-nav lightbox-next" onclick="changePhoto(1)">&#10095;</button>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <!-- Venue Section -->
+  <section id="venue">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Venue</h2>
+      </div>
+
+      <div class="venue-content">
+        <div class="venue-name">전남대학교</div>
+        <div class="venue-name" style="font-size: 1.5rem; color: var(--text-secondary); margin-top: 0.5rem;">Chonnam National University</div>
+        <div class="venue-detail">Natural Sciences Bldg. 1 (D14)</div>
+        <div class="venue-detail">Gwangju, South Korea</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Organizers Section -->
+  <section id="organizers">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Organizers</h2>
+      </div>
+
+      <div class="organizers-grid">
+        <div class="organizer-card animate-on-scroll stagger-1">
+          <div class="organizer-name">최준호</div>
+          <div class="organizer-name-en">Junho Choi</div>
+          <div class="organizer-affiliation">KAIST</div>
+        </div>
+
+        <div class="organizer-card animate-on-scroll stagger-2">
+          <div class="organizer-name">설윤창</div>
+          <div class="organizer-name-en">Yunchang Seol</div>
+          <div class="organizer-affiliation">전남대학교<br>Chonnam National University</div>
+        </div>
+
+        <div class="organizer-card animate-on-scroll stagger-3">
+          <div class="organizer-name">이명수</div>
+          <div class="organizer-name-en">Myungsu Lee</div>
+          <div class="organizer-affiliation">서울대학교<br>Seoul National University</div>
+        </div>
+
+        <div class="organizer-card animate-on-scroll stagger-4">
+          <div class="organizer-name">최재성</div>
+          <div class="organizer-name-en">Jaesung Choi</div>
+          <div class="organizer-affiliation">KIAS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Contact</h2>
+      </div>
+
+      <div class="contact-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid rgba(0,0,0,0.08);">
+          <span style="font-weight: 600; color: var(--text-primary);">이명수</span>
+          <span style="color: var(--color-accent); font-family: 'JetBrains Mono', monospace; font-size: 0.95rem;">msl3573 [at] snu.ac.kr</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid rgba(0,0,0,0.08);">
+          <span style="font-weight: 600; color: var(--text-primary);">최준호</span>
+          <span style="color: var(--color-accent); font-family: 'JetBrains Mono', monospace; font-size: 0.95rem;">junho_choi [at] kaist.ac.kr</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid rgba(0,0,0,0.08);">
+          <span style="font-weight: 600; color: var(--text-primary);">설윤창</span>
+          <span style="color: var(--color-accent); font-family: 'JetBrains Mono', monospace; font-size: 0.95rem;">ycseol [at] jnu.ac.kr</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0;">
+          <span style="font-weight: 600; color: var(--text-primary);">최재성</span>
+          <span style="color: var(--color-accent); font-family: 'JetBrains Mono', monospace; font-size: 0.95rem;">joseph9463 [at] kias.re.kr</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abstract Modals -->
+  <div class="modal-overlay" id="modal-ko" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModalById('modal-ko')">&times;</button>
+      <div class="modal-speaker-name">고준혁 박사님</div>
+      <div class="modal-speaker-name-en">Joon-Hyuk Ko</div>
+      <div class="modal-speaker-affiliation">고등과학원 AI기초과학센터</div>
+      <div class="modal-title">Effective training of neural ordinary differential equations for data-driven discovery of chaotic dynamics</div>
+      <div class="modal-abstract">Training accurate dynamical surrogates for chaotic systems is difficult as their trajectories are extremely sensitive to initial conditions and model parameters, making exact future forecasts fundamentally impossible. Yet chaotic systems possess ergodicity and time-invariant measures, which give rise to well-defined global statistical properties. A properly learned neural network dynamics surrogate must accurately reproduce such properties, something conventional mean squared error-based training struggles to achieve.<br><br>In this talk, I will first introduce neural ordinary differential equations as effective priors for modeling dynamical systems. I will then discuss the problem of properly training these models on chaotic data, highlighting two key issues in particular: the unstable training problem for long data, and making models properly reproduce the statistical properties of the ground truth systems. After presenting my solutions to each of these problems, namely homotopy-based training and neighborhood-based training, I will close with a discussion on future research directions.</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-park-yc" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModalById('modal-park-yc')">&times;</button>
+      <div class="modal-speaker-name">박예찬 교수님</div>
+      <div class="modal-speaker-name-en">Yeachan Park</div>
+      <div class="modal-speaker-affiliation">세종대학교 수학통계학과</div>
+      <div class="modal-title">Do Language Models Understand Math?</div>
+      <div class="modal-abstract">The recent success of large language models (LLMs), such as ChatGPT, marks a remarkable advance in machine learning and artificial intelligence. However, it remains premature to assert that these models possess genuine reasoning capabilities. Although LLMs excel at generating coherent and contextually relevant text based on extensive training data, their performance in domains requiring precise logical reasoning—such as mathematics—remains limited. In particular, LLMs frequently struggle with exact mathematical operations, positioning mathematics as a critical benchmark for assessing an AI model's capacity for logical reasoning.<br><br>In this talk, we explore whether language models can learn and internalize the exact rules of mathematical operations purely from data. Our investigation is grounded in the phenomenon of grokking—a surprising behavior where a model, after extended training, abruptly transitions from poor to near-perfect generalization. By examining the inner workings of the training dynamics, we aim to uncover how language models develop implicit understanding of mathematical rules. We propose that this understanding may emerge through the formation of low-dimensional geometric representations, shedding light on how such models encode abstract structures during training.</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-park-hj" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModalById('modal-park-hj')">&times;</button>
+      <div class="modal-speaker-name">박혁주 박사님</div>
+      <div class="modal-speaker-name-en">Hyeokjoo Park</div>
+      <div class="modal-speaker-affiliation">연세대학교 계산과학공학과</div>
+      <div class="modal-title">Virtual Element Method: Basic Concepts, Implementation, and Applications</div>
+      <div class="modal-abstract">Recently, the virtual element method has emerged as a flexible generalization of the finite element method to polygonal and polyhedral meshes. In this talk, we introduce the virtual element method, focusing on its basic principles, implementation, and applications. First, we discuss the key ideas for the construction of virtual element spaces and the resulting discrete formulation, together with a brief comparison with the finite element method. We then outline the practical aspects of an implementation of the virtual element method. Finally, we review several recent results and applications of the virtual element method.</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-son" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModalById('modal-son')">&times;</button>
+      <div class="modal-speaker-name">손성준 박사님</div>
+      <div class="modal-speaker-name-en">Sung-Jun Son</div>
+      <div class="modal-speaker-affiliation">포항공과대학교 CM2LA</div>
+      <div class="modal-title">A Physics-Informed Neural Particle Method for the Spatially Homogeneous Landau Equation</div>
+      <div class="modal-abstract">In this work, we propose a novel neural-network-based framework for particle methods commonly used in gas dynamics and fluid mechanics. While classical particle methods track the time evolution of particles using explicit time-stepping schemes such as the Euler or fourth-order Runge–Kutta (RK4) methods, we demonstrate that particle trajectories can instead be approximated through Physics-Informed Neural Networks (PINNs). Moreover, motivated by the score-based formulation underlying kinetic equations, we approximate the score function by an additional neural network and couple it with the network that learns particle trajectories. This results in an interacting two-network architecture, where the learned score function guides the evolution of particles while the particle dynamics, in turn, inform the score approximation. Through this coupled framework, we aim to approximate solutions of the spatially homogeneous Landau equation at the particle level. The proposed approach combines the interpretability of particle-based numerical methods with the flexibility of neural network approximations, providing a scalable and flexible alternative to conventional time-integration schemes for kinetic equations.</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-song" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModalById('modal-song')">&times;</button>
+      <div class="modal-speaker-name">송창훈 박사님</div>
+      <div class="modal-speaker-name-en">Changhoon Song</div>
+      <div class="modal-speaker-affiliation">서울대학교</div>
+      <div class="modal-title">Sobolev approximation of deep ReLU network in log-weighted Barron space</div>
+      <div class="modal-abstract">The universal approximation theorem shows that neural networks can approximate any function, but the number of parameters required grows exponentially with dimension of the domain. This leaves open the question of why neural networks are so effective in practice, especially for high-dimensional data. A key advance came from the theory of Barron spaces: if the target function f lies in a Barron space, then a two-layered network with n parameters can approximate it within error of O(n^{-1/2}) order. However, there remains a gap between the regularity conditions of the Barron space B^{s+1} and the Sobolev space H^s. Recent study have proved that deep ReLU networks of depth L can bound L² error in terms of the B^s-norm rather than B¹-norm, under the condition sL ≤ 1/2. In this talk, we introduce a log-weighted Barron space B^{log}, which posses weaker regularity than B^s for any s>0. We prove that functions in B^{log} can be approximate in L² norm by deep ReLU networks. Moreover, we generalize this to define B^{s,log}, establish an approximation bound in terms of H¹ norm, and estimate depth to assure the bound.</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-lee-ms" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModalById('modal-lee-ms')">&times;</button>
+      <div class="modal-speaker-name">이명수 박사님</div>
+      <div class="modal-speaker-name-en">Myeong-Su Lee</div>
+      <div class="modal-speaker-affiliation">서울대학교</div>
+      <div class="modal-title">Theory-guided weighted L² loss for solving BGK model via Physics-informed Neural Networks</div>
+      <div class="modal-abstract">Physics-Informed Neural Networks (PINNs) have emerged as a promising framework for solving partial differential equations (PDEs). The standard PINN approach relies on minimizing the L² norm of the PDE residual. However, this conventional method faces a challenge when applied to the BGK model. In fact, the convergence of the L² PDE residual to zero does not necessarily guarantee the convergence of the approximate solution to the exact solution. This discrepancy indicates that the standard L² PDE residual is insufficient for the network to learn the true solution of the BGK model. To overcome this limitation, we propose an weighted L² physics-informed loss, derived from the stability theory of the BGK model. We prove that minimizing these weighted PDE residuals ensures the convergence of the PINN solution to the true solution. We also conduct numerical experiments to validate the performance of the proposed loss functions. The results confirm that the proposed weighted loss enhances the accuracy of PINNs for solving the BGK model.</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-lee-jy" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModalById('modal-lee-jy')">&times;</button>
+      <div class="modal-speaker-name">이재용 교수님</div>
+      <div class="modal-speaker-name-en">Jaeyong Lee</div>
+      <div class="modal-speaker-affiliation">중앙대학교 AI학과</div>
+      <div class="modal-title">Extending Neural Operators: From Physics-Informed Learning to Numerical Integration Frameworks</div>
+      <div class="modal-abstract">In recent years, Neural Operators have emerged as a powerful framework for learning mappings between infinite-dimensional function spaces, bridging data-driven learning and scientific computing. This talk presents a unified perspective on the evolution of Neural Operator learning from physics-informed formulations to numerically structured frameworks. First, we introduce extensions of Deep Operator Networks (DeepONet), including GraphDeepONet, which enables robust predictions for time-dependent PDEs on irregular grids, and Physics-Informed HyperDeepONet, which learns a generalized inverse mapping for tissue elasticity reconstruction. Finally, we turn to the numerical integration aspect, highlighting the Finite Element Operator Network (FEONet) and its extensions, UCONet, which embed variational structures and physics priors directly into the neural operator architecture. Overall, these studies demonstrate how Neural Operators can evolve into structured, physics-informed, and numerically consistent frameworks that seamlessly connect machine learning and numerical analysis for advancing scientific AI.</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-lee-hw" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModalById('modal-lee-hw')">&times;</button>
+      <div class="modal-speaker-name">이현우 박사님</div>
+      <div class="modal-speaker-name-en">Hyunwoo Lee</div>
+      <div class="modal-speaker-affiliation">고등과학원 AI기초과학센터</div>
+      <div class="modal-title">Beyond Gaussian Initializations: Signal Preserving Weight Initialization for Odd-Sigmoid Activations</div>
+      <div class="modal-abstract">Activation functions critically influence trainability and expressivity, and recent work has therefore explored a broad range of nonlinearities. However, widely used Gaussian i.i.d. initializations are designed to preserve activation variance under wide or infinite width assumptions. In deep and relatively narrow networks with sigmoidal nonlinearities, these schemes often drive preactivations into saturation, and collapse gradients. To address this, we introduce an odd-sigmoid activations and propose an activation aware initialization tailored to any function in this class. Our method remains robust over a wide band of variance scales, preserving both forward signal variance and backpropagated gradient norms even in very deep and narrow networks. Empirically, across standard image benchmarks we find that the proposed initialization is substantially less sensitive to depth, width, and activation scale than Gaussian initializations. In physics informed neural networks (PINNs), scaled odd-sigmoid activations combined with our initialization achieve lower losses than Gaussian based setups, suggesting that diagonal-plus-noise weights provide a practical alternative when Gaussian initialization breaks down.</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-lim" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModalById('modal-lim')">&times;</button>
+      <div class="modal-speaker-name">임동영 교수님</div>
+      <div class="modal-speaker-name-en">Dong-Young Lim</div>
+      <div class="modal-speaker-affiliation">울산과학기술원</div>
+      <div class="modal-title">Recent Advances in Stochastic Gradient Langevin Dynamics for Stochastic Optimization</div>
+      <div class="modal-abstract">In this presentation, we introduce stochastic gradient Langevin dynamics (SGLD) as a principled approach to solving stochastic optimization problems. We begin by reviewing the foundational work of Raginsky et al. (2019, COLT), which established global convergence guarantees for SGLD under suitable assumptions. Building on this theoretical foundation, we then present recent advances that extend these results in several directions, including improved non-asymptotic convergence rates, relaxed regularity assumptions on the objective and stochastic gradients, and the development of new algorithmic variants tailored to modern optimization settings.</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-yim" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModalById('modal-yim')">&times;</button>
+      <div class="modal-speaker-name">임하빈 박사님</div>
+      <div class="modal-speaker-name-en">Habin Yim</div>
+      <div class="modal-speaker-affiliation">전남대학교</div>
+      <div class="modal-title">The dynamics of vortices</div>
+      <div class="modal-abstract">In solving fluid equations, the control of the pressure term is a central issue. For the two-dimensional incompressible, inviscid Euler equations, taking the curl eliminates the pressure term and yields the vorticity equation ∂tω + (u · ∇)ω = 0, which implies that the vorticity is conserved along the fluid particle trajectories. Using a streamfunction, the velocity field satisfies the Biot-Savart law. Consequently, the point vortex model arises as a singular solution of the 2D Euler equations. Furthermore, the vortex system admits a Hamiltonian structure and is integrable.</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-jang" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModalById('modal-jang')">&times;</button>
+      <div class="modal-speaker-name">장용석 교수님</div>
+      <div class="modal-speaker-name-en">Yongseok Jang</div>
+      <div class="modal-speaker-affiliation">전남대학교</div>
+      <div class="modal-title">Numerical solutions to viscoelastic model problems</div>
+      <div class="modal-abstract">Viscoelastic materials such as polymers, soft biological tissues, and high-temperature metals exhibit stress-strain behavior with fading memory, which can be modeled by Volterra integral equations of the second kind. This study develops and analyzes numerical methods for viscoelastic models characterized by exponential and power-law stress relaxation. By introducing internal variables to transform the Volterra convolution integral into auxiliary ordinary differential equations, we employ the symmetric interior penalty Galerkin (SIPG) method for spatial discretization and Crank–Nicolson-type schemes in time. For weakly singular kernels in fractional-order viscoelasticity, a linear interpolation approach is used to treat the singularity while maintaining accuracy. We present a priori stability and error estimates independent of Grönwall's inequality, yielding bounds that grow linearly with time and ensuring suitability for long-time simulations. Theoretical results are verified through numerical experiments implemented in the FEniCS environment, including simulations using real material data, and supported by residual-based a posteriori error analysis. Furthermore, we explore physics-informed neural networks (PINNs) as an alternative solver for integro-differential equations, showing that they can accurately and efficiently capture memory effects and facilitate parameter identification. Together, these results establish a unified computational framework for accurate, stable, and efficient simulation of viscoelastic phenomena.</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-cho-nk" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModalById('modal-cho-nk')">&times;</button>
+      <div class="modal-speaker-name">조남경 교수님</div>
+      <div class="modal-speaker-name-en">Namkyeong Cho</div>
+      <div class="modal-speaker-affiliation">가천대학교 금융 빅데이터학부</div>
+      <div class="modal-title">Representation of the solution of fractional Schrödinger equations with a shallow neural network</div>
+      <div class="modal-abstract">Barron spaces have gained significant attention in the machine learning community for their ability to provide dimension-free convergence rates in two-layer neural networks. This paper extends Barron norm estimates for the whole-space static Schrödinger equation to incorporate the nonlocal term. We show that if both the source term and the potential function of the equation belong to the Barron space, and the potential function has a nonnegative lower bound, the solution remains within the Barron space. As a consequence, we prove that the two-layer network can approximate solutions of the fractional Schrödinger equation with a rate determined by the constant quantified by the given data.</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-cho-sw" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModalById('modal-cho-sw')">&times;</button>
+      <div class="modal-speaker-name">조성웅 교수님</div>
+      <div class="modal-speaker-name-en">Sung Woong Cho</div>
+      <div class="modal-speaker-affiliation">인하대학교 데이터사이언스학과</div>
+      <div class="modal-title">Operator Learning for PDE Inverse Problems and Time-Dependent Dynamics on Irregular Grids</div>
+      <div class="modal-abstract">Operator learning offers a unified framework for PDE inverse problems and time-dependent dynamics from partial observations, yet two practical challenges remain. For inverse problems, labeled pairs of measurements and unknown fields are often unavailable. For dynamical prediction, performance can degrade when observations are defined on irregular grids. We address both issues within a DeepONet-based operator learning framework. First, we introduce Physics-Informed Deep Inverse Operator Networks (PI-DIONs), which incorporate physics-based losses to enable label-free training while retaining competitive performance in supervised settings. We further extend stability estimates from inverse problem theory to the operator learning setting, yielding bounds that characterize how accuracy depends on the number of samples and grid resolutions. Second, we propose GraphDeepONet, an autoregressive graph-based operator network that combines DeepONet with message passing to enable prediction on arbitrary irregular grids and improve stability across grid configurations. We provide approximation and confirm consistent performance on irregular grid dynamics, including shallow-water and Navier-Stokes benchmarks. Finally, we provide a universal approximation result for GraphDeepONet over arbitrary time intervals.</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-choi-jw" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModalById('modal-choi-jw')">&times;</button>
+      <div class="modal-speaker-name">최재웅 교수님</div>
+      <div class="modal-speaker-name-en">Jaewoong Choi</div>
+      <div class="modal-speaker-affiliation">성균관대학교 통계학과</div>
+      <div class="modal-title">Generative Modeling via Neural Optimal Transport</div>
+      <div class="modal-abstract">Optimal Transport (OT) provides a principled framework for transforming one probability distribution into another via a cost-minimizing map. Leveraging this framework to transport a simple prior distribution to a complex data distribution has emerged as a powerful approach for generative modeling, including OT maps, flow matching, and diffusion models. In this talk, I will introduce recent approaches to generative modeling built on OT and Wasserstein gradient flow, highlighting their theoretical insights and practical implications.</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-choi-jh" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModalById('modal-choi-jh')">&times;</button>
+      <div class="modal-speaker-name">최준호 박사님</div>
+      <div class="modal-speaker-name-en">Junho Choi</div>
+      <div class="modal-speaker-affiliation">카이스트</div>
+      <div class="modal-title">Why does my machine learning method fail to solve PDEs?</div>
+      <div class="modal-abstract">In this talk, I will share experiments where my machine learning method failed to infer PDE solutions. Currently, machine learning methods have become popular for explaining and predicting complex systems, such as CFD and weather forecasting simulations. Conventionally, these simulations have been conducted using numerical schemes, for example, FDM, FEM, and FVM to compute Navier-Stokes-based models, yet they require massive computational time and resources. Instead, machine learning methods, such as Physics-Informed Neural Networks (PINNs) and Deep Operator Networks (DeepONets), have recently emerged, as they are expected to provide accurate solutions in a fraction of time with fewer resources. Nevertheless, PINNs are limited to single instances, and DeepONets, being supervised learning methods, require solution data, which can be prohibitive to obtain. Therefore, I have developed unsupervised learning networks for solving Navier-Stokes equations. However, this is highly challenging due to the limited development of relevant theories and methodologies for designing and training effective neural networks. I will share the trials and errors I encountered during my research, and then discuss how to overcome them.</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-hwang" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModalById('modal-hwang')">&times;</button>
+      <div class="modal-speaker-name">황규영 박사님</div>
+      <div class="modal-speaker-name-en">Gyuyoung Hwang</div>
+      <div class="modal-speaker-affiliation">IBS</div>
+      <div class="modal-title">Forward and Inverse problems in Coupled oscillator systems</div>
+      <div class="modal-abstract">When oscillators interact each other, they exhibit variety of phenomenon such as synchronization, chaotic motion, and chimera states. Such a system, called coupled oscillator system, is prevalent from neuronal oscillators and circadian rhythms to quantum optics and engineering. In this talk, we study the forward and inverse problem of the coupled oscillator systems. For the forward problem, we investigate the existence of periodic measure-valued solutions for a class of nonlocal continuity equations, which include the mean-field equations arising from the coupled systems of oscillators. We use a fixed point theorem for geodesically convex spaces constructed by optimal mass transport. On the other hand, in many real-life situations, we often lack the information of the exact model, in particular the interaction force between oscillators. Thus, in the next section, we study the inverse problem to search for the coupling function among oscillators using physics-informed neural networks.</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logos">
+        <div class="footer-logo-item">
+          <img src="MA_KAIST_hori_en.png" alt="KAIST Mathematical Sciences">
+        </div>
+        <div class="footer-logo-item">
+          <img src="nrf.png" alt="NRF">
+        </div>
+        <div class="footer-logo-item">
+          <img src="kias.png" alt="KIAS">
+        </div>
+        <div class="footer-logo-item">
+          <img src="Glamp.png" alt="G-LAMP Research Institute">
+        </div>
+        <div class="footer-logo-item">
+          <img src="bk21.png" alt="BK21 FOUR">
+        </div>
+      </div>
+      <div class="footer-sponsor">
+        <span class="sponsor-label">후원</span>
+        <span class="sponsor-list">전남대학교 수학과 · 수학연구소 · 양자계산연구소</span>
+      </div>
+      <div class="footer-links">
+        <a href="#overview">Overview</a>
+        <a href="#speakers">Speakers</a>
+        <a href="#program">Program</a>
+        <a href="#photos">Photos</a>
+        <a href="#contact">Contact</a>
+      <a href="../previous.html">Previous Workshops</a>
+        <a href="../">Home</a>
+      </div>
+      <div class="footer-copyright">
+        © 2026 Winter Workshop on PDE and Applied Mathematics. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navigation scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('nav');
+      if (window.scrollY > 50) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const navLinks = document.getElementById('navLinks');
+      navLinks.classList.toggle('mobile-open');
+    }
+
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+        }
+      });
+    }, observerOptions);
+
+    // Observe all elements with animate-on-scroll class
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.animate-on-scroll').forEach(el => {
+        observer.observe(el);
+      });
+
+      // Close mobile menu when clicking on a link
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+          document.getElementById('navLinks').classList.remove('mobile-open');
+        });
+      });
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const offset = 80;
+          const targetPosition = target.offsetTop - offset;
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Modal functions
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(event) {
+      if (event.target.classList.contains('modal-overlay')) {
+        event.target.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function closeModalById(modalId) {
+      document.getElementById(modalId).classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+          modal.classList.remove('active');
+        });
+        closeLightboxForce();
+        document.body.style.overflow = '';
+      }
+      // Arrow key navigation for lightbox
+      if (document.getElementById('photoLightbox').classList.contains('active')) {
+        if (e.key === 'ArrowLeft') changePhoto(-1);
+        if (e.key === 'ArrowRight') changePhoto(1);
+      }
+    });
+
+    // Photo Lightbox functions
+    const photos = [
+      { src: 'photo/2026_workshop_group_photo1.jpeg', caption: 'Group Photo 1' },
+      { src: 'photo/2026_workshop_group_photo2.jpeg', caption: 'Group Photo 2' },
+      { src: 'photo/2026_workshop_group_photo3.jpeg', caption: 'Group Photo 3' },
+      { src: 'photo/2026_workshop_group_photo4.jpeg', caption: 'Group Photo 4' }
+    ];
+    let currentPhotoIndex = 0;
+
+    function openLightbox(index) {
+      currentPhotoIndex = index;
+      updateLightboxImage();
+      document.getElementById('photoLightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(event) {
+      if (event.target.classList.contains('lightbox')) {
+        closeLightboxForce();
+      }
+    }
+
+    function closeLightboxForce() {
+      document.getElementById('photoLightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function changePhoto(direction) {
+      currentPhotoIndex += direction;
+      if (currentPhotoIndex < 0) currentPhotoIndex = photos.length - 1;
+      if (currentPhotoIndex >= photos.length) currentPhotoIndex = 0;
+      updateLightboxImage();
+    }
+
+    function updateLightboxImage() {
+      document.getElementById('lightboxImage').src = photos[currentPhotoIndex].src;
+      document.getElementById('lightboxCaption').textContent = photos[currentPhotoIndex].caption;
+    }
+  </script>
+</body>
+</html>
