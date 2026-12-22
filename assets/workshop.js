@@ -192,6 +192,9 @@ function __h(s) { return String(s || '').trim().replace(/&/g, '&amp;').replace(/
   }
   __render();
   if (typeof showView === 'function') showView();
+  // typeset LaTeX in titles (schedule, speaker cards) once MathJax is ready
+  for (let i = 0; i < 40 && !(window.MathJax && MathJax.typesetPromise); i++) await new Promise(r => setTimeout(r, 250));
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise(['#programDays', '#speakersGrid'].map(s => document.querySelector(s)).filter(Boolean)).catch(() => {});
 })();
 
 /* ---------- interactions (same behavior as the 2026 site) ---------- */
