@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Winter Workshop on PDE and Applied Mathematics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <!-- This page is generated from data.js. Edit data.js, not this file. -->
+  <nav id="nav">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" id="navLogo"></a>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#dates">Dates</a></li>
+        <li><a href="#speakers">Speakers</a></li>
+        <li><a href="#program">Program</a></li>
+        <li><a href="#photos">Photos</a></li>
+        <li><a href="#venue">Venue</a></li>
+        <li><a href="#organizers">Organizers</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="../previous.html">Previous</a></li>
+        <li><a href="../">Home</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <p class="hero-subtitle" id="heroSubtitle"></p>
+        <h1 class="hero-title" id="heroTitle"></h1>
+        <p class="hero-description" id="heroDescription"></p>
+        <div class="hero-meta">
+          <div class="meta-item"><svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg><span id="heroDates"></span></div>
+          <div class="meta-item"><svg class="meta-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg><span id="heroLocation"></span></div>
+        </div>
+        <div class="hero-buttons">
+          <a href="#program" class="btn-primary">View Program</a>
+          <a href="#speakers" class="btn-secondary" style="background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.3);">Invited Speakers</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="overview"><div class="section-container"><div class="section-header">
+    <h2 class="section-title">About the Workshop</h2><p class="section-subtitle" id="overviewText"></p>
+  </div></div></section>
+
+  <section id="dates"><div class="section-container">
+    <div class="section-header"><h2 class="section-title">Important Dates</h2></div>
+    <div class="timeline" id="timeline"></div>
+  </div></section>
+
+  <section id="speakers"><div class="section-container">
+    <div class="section-header"><h2 class="section-title">Invited Speakers</h2></div>
+    <div class="speakers-grid" id="speakersGrid"></div>
+  </div></section>
+
+  <section id="program"><div class="section-container">
+    <div class="section-header">
+      <h2 class="section-title">Program Schedule</h2>
+      <p class="section-subtitle" id="programNote"></p>
+      <div style="margin-top: 1.5rem;" id="programBook"></div>
+    </div>
+    <div id="programDays"></div>
+  </div></section>
+
+  <section id="photos"><div class="section-container">
+    <div class="section-header"><h2 class="section-title">Photos</h2><p class="section-subtitle">Memorable moments from the workshop</p></div>
+    <div class="photo-gallery" id="photoGallery"></div>
+  </div></section>
+
+  <div class="lightbox" id="photoLightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightboxForce()">&times;</button>
+      <button class="lightbox-nav lightbox-prev" onclick="changePhoto(-1)">&#10094;</button>
+      <img id="lightboxImage" src="" alt="Photo">
+      <button class="lightbox-nav lightbox-next" onclick="changePhoto(1)">&#10095;</button>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <section id="venue"><div class="section-container">
+    <div class="section-header"><h2 class="section-title">Venue</h2></div>
+    <div class="venue-content" id="venueContent"></div>
+  </div></section>
+
+  <section id="organizers"><div class="section-container">
+    <div class="section-header"><h2 class="section-title">Organizers</h2></div>
+    <div class="organizers-grid" id="organizersGrid"></div>
+  </div></section>
+
+  <section id="contact"><div class="section-container">
+    <div class="section-header"><h2 class="section-title">Contact</h2></div>
+    <div class="contact-content" id="contactContent"></div>
+  </div></section>
+
+  <div id="modals"></div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logos" id="footerLogos"></div>
+      <div class="footer-sponsor" id="footerSponsor"></div>
+      <div class="footer-links">
+        <a href="#overview">Overview</a><a href="#speakers">Speakers</a><a href="#program">Program</a><a href="#contact">Contact</a><a href="../previous.html">Previous Workshops</a><a href="../">Home</a>
+      </div>
+      <div class="footer-copyright" id="footerCopyright"></div>
+    </div>
+  </footer>
+
+  <script>window.EDITION_BASE = '';</script>
+  <script src="data.js"></script>
+  <script src="../assets/workshop.js"></script>
+</body>
+</html>
