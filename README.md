@@ -26,12 +26,14 @@
 4. `previous.html`에 2027 카드 추가
 
 ## 등록 (Registration 탭) - 관리자용
-- 등록 폼: https://docs.google.com/forms/d/1QosiITD0O2PFsH04ok3gEGStX4J1WLUZa-y9NNwKfaY/edit (kin3573@gmail.com 소유)
-- 응답 시트: https://docs.google.com/spreadsheets/d/1eqPuNoX8RPMom-t1Str3CA-coo77a-oNZ5F1qRbLNto/edit
-  - `Responses` 탭: 모든 신청자 (이메일 포함, 비공개)
-  - `Public` 탭: 승인된 강연(등록 유형이 "강연자")만 자동으로 모임 (이름, 소속, 제목, 초록, 슬롯. 이메일 없음). 이 탭만 웹에 게시됨.
-- 승인 방법: Responses 탭에서 해당 줄의 **Approved** 체크 + **Slot** 선택
+Registration 탭에 버튼 두 개: **참석 신청** / **초록 제출** (구글 폼 두 개, kin3573@gmail.com 소유)
+- 참석 신청 폼: https://docs.google.com/forms/d/1QosiITD0O2PFsH04ok3gEGStX4J1WLUZa-y9NNwKfaY/edit (등록 유형 강연자/일반 참가자, 이름, 소속, 이메일)
+- 초록 제출 폼: https://docs.google.com/forms/d/11uJch3y0PMgr0JcVdODxwPFj5vLSjaqhZeQwqFkXn88/edit (이름, 소속, 이메일, 발표 제목, 초록)
+- 응답 시트 (두 폼 공용): https://docs.google.com/spreadsheets/d/1eqPuNoX8RPMom-t1Str3CA-coo77a-oNZ5F1qRbLNto/edit
+  - `Responses` 탭: 참석 신청 명단 (비공개)
+  - `Abstracts` 탭: 초록 제출 (비공개). 여기서 승인
+  - `Public` 탭: 승인된 초록만 자동으로 모임 (이메일 없음). 이 탭만 웹에 게시됨.
+- 승인 방법: Abstracts 탭에서 해당 줄의 **Approved** 체크 + **Slot** 선택
   - Slot: D1-1~D1-4 (첫날 발표 1~4), D2-1~D2-5 (둘째 날 발표 1~5)
   - 약 5분 뒤 홈페이지 시간표, 팝업, Speakers 탭에 자동 반영
-- 승인 취소: 체크 해제 (5분 뒤 홈페이지에서 사라짐)
-- 강연자가 "응답 수정" 링크로 제목/초록을 나중에 추가·수정하면 같은 줄이 갱신됨. 이미 승인된 줄이면 수정 내용이 5분 뒤 홈페이지에 그대로 반영됨.
+- 수정 재제출이 오면: 새 줄의 Approved/Slot을 체크하고 예전 줄의 체크를 해제
