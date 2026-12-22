@@ -3,7 +3,7 @@
  * Each edition folder (e.g. 2027/) has index.html + data.js.
  * You normally only edit data.js. See README.md.
  */
-(function () {
+function __render() {
   const W = window.WORKSHOP;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '');
@@ -135,6 +135,63 @@
   if (W.sponsorText) $('footerSponsor').innerHTML = '<span class="sponsor-label">후원</span><span class="sponsor-list">' + esc(W.sponsorText) + '</span>';
   else $('footerSponsor').remove();
   $('footerCopyright').textContent = '© ' + W.year + ' ' + W.seriesName + '.';
+  // Registration tab (speaker / participant forms embedded in the page)
+  const R = W.registration || {};
+  if ($('registrationContent')) {
+    if (!R.speakerForm && !R.participantForm) { $('registrationContent').innerHTML = tba('Registration will open soon.'); }
+    else {
+      $('registrationContent').innerHTML =
+        (R.note ? '<p class="section-subtitle" style="text-align:center;margin-bottom:2rem;">' + esc(R.note) + '</p>' : '') +
+        '<div class="reg-grid">' +
+        (R.speakerForm ? '<button class="reg-card" data-form="speaker"><div class="reg-card-title">Speaker Registration</div><div class="reg-card-text">For invited speakers. Please submit your talk title and abstract.</div></button>' : '') +
+        (R.participantForm ? '<button class="reg-card" data-form="participant"><div class="reg-card-title">Participant Registration</div><div class="reg-card-text">For all other attendees.</div></button>' : '') +
+        '</div><div id="regFrameWrap"></div>';
+      document.querySelectorAll('.reg-card').forEach(btn => btn.addEventListener('click', () => {
+        document.querySelectorAll('.reg-card').forEach(b => b.classList.toggle('active', b === btn));
+        const url = btn.dataset.form === 'speaker' ? R.speakerForm : R.participantForm;
+        $('regFrameWrap').innerHTML = '<iframe class="reg-frame" src="' + url + (url.includes('?') ? '&' : '?') + 'embedded=true">Loading…</iframe>';
+      }));
+    }
+  }
+}
+
+/* ---------- approved talks from Google Sheet (published "Public" tab, CSV) ---------- */
+function __csvParse(t) {
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+    else if (c !== '\r') f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+// submitted text is untrusted: escape HTML, keep line breaks (LaTeX $...$ still works)
+function __h(s) { return String(s || '').trim().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\r?\n/g, '<br>'); }
+(async function () {
+  const W = window.WORKSHOP, R = W.registration || {};
+  if (R.approvedCsv) {
+    try {
+      const text = await (await fetch(R.approvedCsv + (R.approvedCsv.includes('?') ? '&' : '?') + '_=' + Date.now())).text();
+      const rows = __csvParse(text).slice(1);
+      const slotMap = {};
+      (W.program || []).forEach(d => d.blocks.forEach(b => (b.items || [b]).forEach(it => { if (it.slot) slotMap[it.slot] = it; })));
+      W.speakers = W.speakers || [];
+      rows.forEach(r => {
+        const [en, ko, aff, title, abs, slot] = r;
+        if (!en || !en.trim()) return;
+        const sp = { nameEn: __h(en), nameKo: __h(ko), affiliation: __h(aff), title: __h(title), abstract: __h(abs) };
+        if (!W.speakers.some(s => s.nameEn === sp.nameEn)) W.speakers.push(sp);
+        const it = slotMap[(slot || '').trim()];
+        if (it) { it.speaker = sp.nameEn; it.affiliation = sp.affiliation; it.title = sp.title; it.abstract = sp.abstract; }
+      });
+    } catch (e) { console.warn('Could not load approved talks', e); }
+  }
+  __render();
+  if (typeof showView === 'function') showView();
 })();
 
 /* ---------- interactions (same behavior as the 2026 site) ---------- */
@@ -148,7 +205,7 @@ const __observer = new IntersectionObserver((entries) => {
 document.querySelectorAll('.animate-on-scroll').forEach(el => __observer.observe(el));
 document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('mobile-open')));
 /* ---------- tabs: Home (hero + about + organizers) / Dates / Speakers / Program / Photos / Venue ---------- */
-const __views = ['home', 'speakers', 'program', 'photos', 'venue'];
+const __views = ['home', 'speakers', 'program', 'registration', 'photos', 'venue'];
 function showView() {
   let v = (location.hash || '#home').slice(1);
   if (v === 'hero' || v === 'overview' || v === 'organizers') v = 'home';
