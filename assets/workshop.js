@@ -1,0 +1,154 @@
+/*
+ * Shared renderer for one workshop edition.
+ * Each edition folder (e.g. 2027/) has index.html + data.js.
+ * You normally only edit data.js. See README.md.
+ */
+(function () {
+  const W = window.WORKSHOP;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '');
+  const hasItems = (a) => Array.isArray(a) && a.length > 0;
+  const tba = (msg) => '<div class="tba-box">' + (msg || 'To be announced') + '</div>';
+  const stagger = (i) => 'stagger-' + ((i % 4) + 1);
+  // file paths in data.js are relative to the edition folder (e.g. 2027/)
+  const P = (s) => /^(https?:|\/|data:|\.\.\/)/.test(s) ? s : (window.EDITION_BASE || '') + s;
+  // never print a raw e-mail address (anti-crawling)
+  const hideMail = (s) => String(s ?? '').replace(/@/g, ' [at] ');
+
+  document.title = W.pageTitle || (W.year + ' ' + W.seriesName);
+  $('navLogo').textContent = W.shortName;
+
+  $('heroSubtitle').textContent = W.heroSubtitle;
+  $('heroTitle').textContent = W.heroTitle;
+  $('heroDescription').innerHTML = esc(W.heroDescription);
+  $('heroDates').textContent = W.dates;
+  $('heroLocation').textContent = W.location;
+
+  $('overviewText').innerHTML = esc(W.overview);
+  if (W.poster) $('overviewText').insertAdjacentHTML('afterend', '<div style="margin-top:2rem;"><a href="' + P(W.poster) + '" target="_blank" rel="noopener"><img src="' + P(W.poster) + '" alt="Poster" style="max-width:420px;width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.12);"></a></div>');
+
+  $('timeline').innerHTML = hasItems(W.importantDates) ? W.importantDates.map(d =>
+    '<div class="timeline-item animate-on-scroll"><div class="timeline-date">' +
+    '<div class="timeline-date-day">' + esc(d.day) + '</div><div class="timeline-date-month">' + esc(d.year) + '</div></div>' +
+    '<div class="timeline-content"><h3>' + esc(d.title) + '</h3><p>' + esc(d.text) + '</p></div></div>').join('') : tba();
+
+  const speakers = W.speakers || [];
+  if (hasItems(speakers)) {
+    $('speakersGrid').innerHTML = speakers.map((s, i) =>
+      '<div class="speaker-card animate-on-scroll ' + stagger(i) + '">' +
+      '<div class="speaker-name">' + esc(s.nameKo || s.nameEn) + '</div>' +
+      (s.nameKo ? '<div class="speaker-name-en">' + esc(s.nameEn) + '</div>' : '') +
+      '<div class="speaker-affiliation">' + esc(s.affiliation) + '</div>' +
+      '<div class="speaker-title">' + esc(s.title || 'TBA') + '</div>' +
+      (s.abstract ? '<button class="btn-abstract" onclick="openModal(\'modal-' + i + '\')">View Abstract</button>' : '') +
+      '</div>').join('');
+  } else {
+    $('speakersGrid').outerHTML = tba('Invited speakers will be announced soon.');
+  }
+  $('modals').innerHTML = speakers.map((s, i) => !s.abstract ? '' :
+    '<div class="modal-overlay" id="modal-' + i + '" onclick="closeModal(event)"><div class="modal-content" onclick="event.stopPropagation()">' +
+    '<button class="modal-close" onclick="closeModalById(\'modal-' + i + '\')">&times;</button>' +
+    '<div class="modal-speaker-name">' + esc(s.nameKo || s.nameEn) + '</div>' +
+    (s.nameKo ? '<div class="modal-speaker-name-en">' + esc(s.nameEn) + '</div>' : '') +
+    '<div class="modal-speaker-affiliation">' + esc(s.affiliation) + '</div>' +
+    '<div class="modal-title">' + esc(s.title) + '</div>' +
+    '<div class="modal-abstract">' + esc(s.abstract) + '</div></div></div>').join('');
+
+  if (W.programBook) {
+    $('programBook').innerHTML = '<a href="' + P(W.programBook) + '" download class="btn-primary" style="display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;">Download Program Book</a>';
+  }
+  if (W.programNote) $('programNote').textContent = W.programNote;
+  const chairIdx = {};
+  const chairClass = (c) => { if (!(c in chairIdx)) chairIdx[c] = Object.keys(chairIdx).length; return 'chair-c' + (chairIdx[c] % 6); };
+  const eventCell = (it) => it.speaker
+    ? '<td class="schedule-event"><strong>' + esc(it.speaker) + '</strong>' + (it.affiliation ? ' (' + esc(it.affiliation) + ')' : '') +
+      '<br>' + esc(it.title || 'TBA') + (it.tag ? '<br><span class="schedule-tag">' + esc(it.tag) + '</span>' : '') + '</td>'
+    : '<td class="schedule-event special">' + esc(it.event) + '</td>';
+  $('programDays').innerHTML = hasItems(W.program) ? W.program.map(day => {
+    let rows = '';
+    day.blocks.forEach(b => {
+      if (b.chair !== undefined && hasItems(b.items)) {
+        const cls = chairClass(b.chair);
+        b.items.forEach((it, j) => {
+          rows += '<tr class="' + cls + '"><td class="schedule-time">' + esc(it.time) + '</td>' +
+            (j === 0 ? '<td class="schedule-chair" rowspan="' + b.items.length + '">' + esc(b.chair) + '</td>' : '') + eventCell(it) + '</tr>';
+        });
+      } else {
+        rows += '<tr><td class="schedule-time">' + esc(b.time) + '</td><td></td>' + eventCell(b) + '</tr>';
+      }
+    });
+    return '<div style="margin-bottom:3rem;"><h3 class="day-heading">' + esc(day.heading) + '</h3>' +
+      '<table class="schedule-table"><thead><tr class="schedule-header"><th>Time</th><th>Chair</th><th>Program</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }).join('') : tba('The program will be posted soon.');
+
+  const photos = W.photos || [];
+  window.__photos = photos.map(p => ({ src: P(p.src), caption: p.caption }));
+  if (hasItems(photos)) {
+    $('photoGallery').innerHTML = photos.map((p, i) =>
+      '<div class="photo-item" onclick="openLightbox(' + i + ')"><img loading="lazy" src="' + P(p.src) + '" alt="' + esc(p.caption) + '">' +
+      '<div class="photo-overlay"><div class="photo-caption">' + esc(p.caption) + '</div></div></div>').join('');
+  } else {
+    $('photos').style.display = 'none';
+    document.querySelectorAll('a[href="#photos"]').forEach(a => (a.parentElement.tagName === 'LI' ? a.parentElement : a).remove());
+  }
+
+  const v = W.venue || {};
+  $('venueContent').innerHTML = (v.nameKo ? '<div class="venue-name">' + esc(v.nameKo) + '</div>' : '') +
+    (v.nameEn ? '<div class="venue-name" style="font-size:1.5rem;color:var(--text-secondary);margin-top:0.5rem;">' + esc(v.nameEn) + '</div>' : '') +
+    (v.details || []).map(d => '<div class="venue-detail">' + esc(d) + '</div>').join('') +
+    (v.mapUrl ? '<div class="venue-detail"><a href="' + v.mapUrl + '" target="_blank" rel="noopener" style="color:var(--color-accent);">Map</a></div>' : '') +
+    (!v.nameKo && !v.nameEn ? '<div class="venue-detail">To be announced</div>' : '');
+
+  $('organizersGrid').innerHTML = (W.organizers || []).map((o, i) =>
+    '<div class="organizer-card animate-on-scroll ' + stagger(i) + '"><div class="organizer-name">' + esc(o.nameKo || o.nameEn) + '</div>' +
+    (o.nameKo ? '<div class="organizer-name-en">' + esc(o.nameEn) + '</div>' : '') +
+    '<div class="organizer-affiliation">' + esc(o.affiliation) + '</div></div>').join('');
+  if (hasItems(W.attendants)) {
+    $('organizersGrid').insertAdjacentHTML('afterend', '<div class="section-header" style="margin-top:3rem;"><h3 class="day-heading">Participants</h3>' +
+      '<p class="section-subtitle">' + W.attendants.map(esc).join('<br>') + '</p></div>');
+  }
+
+  const cs = W.contacts || [];
+  $('contactContent').innerHTML = cs.map((c, i) =>
+    '<div style="display:flex;justify-content:space-between;align-items:center;padding:0.75rem 0;' + (i < cs.length - 1 ? 'border-bottom:1px solid rgba(0,0,0,0.08);' : '') + '">' +
+    '<span style="font-weight:600;color:var(--text-primary);">' + esc(c.name) + '</span>' +
+    '<span style="color:var(--color-accent);font-family:\'JetBrains Mono\',monospace;font-size:0.95rem;">' + hideMail(c.email) + '</span></div>').join('');
+
+  $('footerLogos').innerHTML = (W.logos || []).map(l => '<div class="footer-logo-item"><img src="' + P(l.src) + '" alt="' + esc(l.alt) + '"></div>').join('');
+  if (W.sponsorText) $('footerSponsor').innerHTML = '<span class="sponsor-label">후원</span><span class="sponsor-list">' + esc(W.sponsorText) + '</span>';
+  else $('footerSponsor').remove();
+  $('footerCopyright').textContent = '© ' + W.year + ' ' + W.seriesName + '.';
+})();
+
+/* ---------- interactions (same behavior as the 2026 site) ---------- */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+function toggleMobileMenu() { document.getElementById('navLinks').classList.toggle('mobile-open'); }
+const __observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => { if (entry.isIntersecting) { entry.target.style.opacity = '1'; entry.target.style.animation = 'fadeInUp 0.8s ease forwards'; } });
+}, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+document.querySelectorAll('.animate-on-scroll').forEach(el => __observer.observe(el));
+document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('mobile-open')));
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) { e.preventDefault(); window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' }); }
+  });
+});
+function openModal(id) {
+  const m = document.getElementById(id); m.classList.add('active'); document.body.style.overflow = 'hidden';
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([m]);
+}
+function closeModal(event) { if (event.target.classList.contains('modal-overlay')) { event.target.classList.remove('active'); document.body.style.overflow = ''; } }
+function closeModalById(id) { document.getElementById(id).classList.remove('active'); document.body.style.overflow = ''; }
+let __photoIdx = 0;
+function openLightbox(i) { __photoIdx = i; updateLightboxImage(); document.getElementById('photoLightbox').classList.add('active'); document.body.style.overflow = 'hidden'; }
+function closeLightbox(e) { if (e.target.classList.contains('lightbox')) closeLightboxForce(); }
+function closeLightboxForce() { document.getElementById('photoLightbox').classList.remove('active'); document.body.style.overflow = ''; }
+function changePhoto(d) { const n = window.__photos.length; __photoIdx = (__photoIdx + d + n) % n; updateLightboxImage(); }
+function updateLightboxImage() { const p = window.__photos[__photoIdx]; document.getElementById('lightboxImage').src = p.src; document.getElementById('lightboxCaption').textContent = p.caption; }
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active')); closeLightboxForce(); document.body.style.overflow = ''; }
+  if (document.getElementById('photoLightbox').classList.contains('active')) { if (e.key === 'ArrowLeft') changePhoto(-1); if (e.key === 'ArrowRight') changePhoto(1); }
+});
