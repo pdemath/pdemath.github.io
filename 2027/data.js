@@ -46,17 +46,17 @@ window.WORKSHOP = {
   venue: { nameKo: '인천', nameEn: 'Incheon', details: ['Specific venue to be announced (추후 공지)'], mapUrl: '' },
 
   organizers: [
+    { nameKo: '이명수', nameEn: 'Myungsu Lee', affiliation: '전북대학교<br>Jeonbuk National University' },
     { nameKo: '조성웅', nameEn: 'Sung Woong Cho', affiliation: '인하대학교<br>Inha University' },
     { nameKo: '설윤창', nameEn: 'Yunchang Seol', affiliation: '전남대학교<br>Chonnam National University' },
     { nameKo: '이재용', nameEn: 'Jaeyong Lee', affiliation: '중앙대학교<br>Chung-Ang University' },
-    { nameKo: '이명수', nameEn: 'Myungsu Lee', affiliation: '전북대학교<br>Jeonbuk National University' },
   ],
   // 이메일은 @ 대신 [at] 으로 적습니다 (크롤링 방지).
   contacts: [
+    { name: '이명수', email: 'msl3573 [at] jbnu.ac.kr' },
     { name: '조성웅', email: 'swcho95kr [at] inha.ac.kr' },
     { name: '설윤창', email: 'ycseol [at] chonnam.ac.kr' },
     { name: '이재용', email: 'jaeyong [at] cau.ac.kr' },
-    { name: '이명수', email: 'msl3573 [at] jbnu.ac.kr' },
   ],
 
   logos: [],        // 예: { src: 'inha.png', alt: 'Inha University' } (로고 파일을 2027 폴더에 올린 뒤)
