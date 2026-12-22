@@ -99,20 +99,16 @@
     (v.mapUrl ? '<div class="venue-detail"><a href="' + v.mapUrl + '" target="_blank" rel="noopener" style="color:var(--color-accent);">Map</a></div>' : '') +
     (!v.nameKo && !v.nameEn ? '<div class="venue-detail">To be announced</div>' : '');
 
+  const orgMail = (o) => o.email || ((W.contacts || []).find(c => c.name === o.nameKo || c.name === o.nameEn) || {}).email || '';
   $('organizersGrid').innerHTML = (W.organizers || []).map((o, i) =>
     '<div class="organizer-card animate-on-scroll ' + stagger(i) + '"><div class="organizer-name">' + esc(o.nameKo || o.nameEn) + '</div>' +
     (o.nameKo ? '<div class="organizer-name-en">' + esc(o.nameEn) + '</div>' : '') +
-    '<div class="organizer-affiliation">' + esc(o.affiliation) + '</div></div>').join('');
+    '<div class="organizer-affiliation">' + esc(o.affiliation) + '</div>' +
+    (orgMail(o) ? '<div class="organizer-email">' + hideMail(orgMail(o)) + '</div>' : '') + '</div>').join('');
   if (hasItems(W.attendants)) {
     $('organizersGrid').insertAdjacentHTML('afterend', '<div class="section-header" style="margin-top:3rem;"><h3 class="day-heading">Participants</h3>' +
       '<p class="section-subtitle">' + W.attendants.map(esc).join('<br>') + '</p></div>');
   }
-
-  const cs = W.contacts || [];
-  $('contactContent').innerHTML = cs.map((c, i) =>
-    '<div style="display:flex;justify-content:space-between;align-items:center;padding:0.75rem 0;' + (i < cs.length - 1 ? 'border-bottom:1px solid rgba(0,0,0,0.08);' : '') + '">' +
-    '<span style="font-weight:600;color:var(--text-primary);">' + esc(c.name) + '</span>' +
-    '<span style="color:var(--color-accent);font-family:\'JetBrains Mono\',monospace;font-size:0.95rem;">' + hideMail(c.email) + '</span></div>').join('');
 
   $('footerLogos').innerHTML = (W.logos || []).map(l => '<div class="footer-logo-item"><img src="' + P(l.src) + '" alt="' + esc(l.alt) + '"></div>').join('');
   if (W.sponsorText) $('footerSponsor').innerHTML = '<span class="sponsor-label">후원</span><span class="sponsor-list">' + esc(W.sponsorText) + '</span>';
@@ -130,12 +126,24 @@ const __observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
 document.querySelectorAll('.animate-on-scroll').forEach(el => __observer.observe(el));
 document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('mobile-open')));
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) { e.preventDefault(); window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' }); }
+/* ---------- tabs: Home (hero + about + organizers) / Dates / Speakers / Program / Photos / Venue ---------- */
+const __views = ['home', 'dates', 'speakers', 'program', 'photos', 'venue'];
+function showView() {
+  let v = (location.hash || '#home').slice(1);
+  if (v === 'hero' || v === 'overview' || v === 'organizers') v = 'home';
+  if (!__views.includes(v)) v = 'home';
+  document.querySelectorAll('[data-views]').forEach(s => {
+    const on = s.dataset.views.split(' ').includes(v);
+    s.classList.toggle('view-hidden', !on);
+    if (on) s.querySelectorAll('.animate-on-scroll').forEach(el => { el.style.opacity = '1'; });
   });
-});
+  document.body.classList.toggle('tab-view', v !== 'home');
+  document.querySelectorAll('#navLinks a[data-view]').forEach(a => a.classList.toggle('active', a.dataset.view === v));
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', showView);
+showView();
+
 function openModal(id) {
   const m = document.getElementById(id); m.classList.add('active'); document.body.style.overflow = 'hidden';
   if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([m]);

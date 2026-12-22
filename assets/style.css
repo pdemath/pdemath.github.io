@@ -1319,3 +1319,9 @@ footer {
 .edition-meta { color: var(--text-secondary); margin-top: 0.75rem; font-size: 0.95rem; }
 .edition-link { margin-top: 1.25rem; color: var(--color-accent); font-weight: 600; font-size: 0.95rem; }
 .day-heading { font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--text-primary); text-align: center; }
+
+/* ===== Tabs ===== */
+.view-hidden { display: none !important; }
+body.tab-view section[data-views]:not(.view-hidden) { padding-top: 140px; min-height: calc(100vh - 200px); }
+.nav-links a.active { color: var(--color-accent); font-weight: 600; }
+.organizer-email { margin-top: 0.75rem; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--color-accent); word-break: break-all; }
