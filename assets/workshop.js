@@ -27,7 +27,7 @@
   $('overviewText').innerHTML = esc(W.overview);
   if (W.poster) $('overviewText').insertAdjacentHTML('afterend', '<div style="margin-top:2rem;"><a href="' + P(W.poster) + '" target="_blank" rel="noopener"><img src="' + P(W.poster) + '" alt="Poster" style="max-width:420px;width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.12);"></a></div>');
 
-  $('timeline').innerHTML = hasItems(W.importantDates) ? W.importantDates.map(d =>
+  if ($('timeline')) $('timeline').innerHTML = hasItems(W.importantDates) ? W.importantDates.map(d =>
     '<div class="timeline-item animate-on-scroll"><div class="timeline-date">' +
     '<div class="timeline-date-day">' + esc(d.day) + '</div><div class="timeline-date-month">' + esc(d.year) + '</div></div>' +
     '<div class="timeline-content"><h3>' + esc(d.title) + '</h3><p>' + esc(d.text) + '</p></div></div>').join('') : tba();
@@ -60,26 +60,46 @@
   if (W.programNote) $('programNote').textContent = W.programNote;
   const chairIdx = {};
   const chairClass = (c) => { if (!(c in chairIdx)) chairIdx[c] = Object.keys(chairIdx).length; return 'chair-c' + (chairIdx[c] % 6); };
-  const eventCell = (it) => it.speaker
-    ? '<td class="schedule-event"><strong>' + esc(it.speaker) + '</strong>' + (it.affiliation ? ' (' + esc(it.affiliation) + ')' : '') +
-      '<br>' + esc(it.title || 'TBA') + (it.tag ? '<br><span class="schedule-tag">' + esc(it.tag) + '</span>' : '') + '</td>'
-    : '<td class="schedule-event special">' + esc(it.event) + '</td>';
+  // Talk rows are clickable: a pop-up shows the title and abstract.
+  // Info comes from the program item itself, or from the matching entry in "speakers" (same nameEn or nameKo).
+  const talks = [];
+  const findSpeaker = (name) => speakers.find(s => name && (s.nameEn === name || s.nameKo === name || (s.nameKo || '').replace(/\s*(교수님|박사님)$/, '') === name)) || {};
+  const eventCell = (it) => {
+    if (!it.speaker) return '<td class="schedule-event special">' + esc(it.event) + '</td>';
+    const sp = findSpeaker(it.speaker);
+    const id = talks.length;
+    talks.push({ speaker: it.speaker, affiliation: it.affiliation || sp.affiliation, title: it.title || sp.title, abstract: it.abstract || sp.abstract, time: it.time, day: it.__day });
+    return '<td class="schedule-event talk-cell" onclick="openModal(\'talk-' + id + '\')" title="Click for title and abstract"><strong>' + esc(it.speaker) + '</strong>' +
+      (it.affiliation ? ' (' + esc(it.affiliation) + ')' : '') +
+      ((it.title || sp.title) ? '<br>' + esc(it.title || sp.title) : '') +
+      (it.tag ? '<br><span class="schedule-tag">' + esc(it.tag) + '</span>' : '') + '</td>';
+  };
   $('programDays').innerHTML = hasItems(W.program) ? W.program.map(day => {
     let rows = '';
     day.blocks.forEach(b => {
       if (b.chair !== undefined && hasItems(b.items)) {
         const cls = chairClass(b.chair);
         b.items.forEach((it, j) => {
+          it.__day = day.heading;
           rows += '<tr class="' + cls + '"><td class="schedule-time">' + esc(it.time) + '</td>' +
             (j === 0 ? '<td class="schedule-chair" rowspan="' + b.items.length + '">' + esc(b.chair) + '</td>' : '') + eventCell(it) + '</tr>';
         });
       } else {
+        b.__day = day.heading;
         rows += '<tr><td class="schedule-time">' + esc(b.time) + '</td><td></td>' + eventCell(b) + '</tr>';
       }
     });
     return '<div style="margin-bottom:3rem;"><h3 class="day-heading">' + esc(day.heading) + '</h3>' +
       '<table class="schedule-table"><thead><tr class="schedule-header"><th>Time</th><th>Chair</th><th>Program</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
   }).join('') : tba('The program will be posted soon.');
+  $('modals').insertAdjacentHTML('beforeend', talks.map((t, i) =>
+    '<div class="modal-overlay" id="talk-' + i + '" onclick="closeModal(event)"><div class="modal-content" onclick="event.stopPropagation()">' +
+    '<button class="modal-close" onclick="closeModalById(\'talk-' + i + '\')">&times;</button>' +
+    '<div class="modal-speaker-name">' + esc(t.speaker) + '</div>' +
+    (t.affiliation ? '<div class="modal-speaker-affiliation">' + esc(t.affiliation) + '</div>' : '') +
+    '<div class="modal-speaker-name-en">' + esc(t.day) + ' &middot; ' + esc(t.time) + '</div>' +
+    '<div class="modal-title">' + esc(t.title || 'Title: TBA') + '</div>' +
+    '<div class="modal-abstract">' + esc(t.abstract || 'The abstract will be announced soon.') + '</div></div></div>').join(''));
 
   const photos = W.photos || [];
   window.__photos = photos.map(p => ({ src: P(p.src), caption: p.caption }));
@@ -96,6 +116,7 @@
   $('venueContent').innerHTML = (v.nameKo ? '<div class="venue-name">' + esc(v.nameKo) + '</div>' : '') +
     (v.nameEn ? '<div class="venue-name" style="font-size:1.5rem;color:var(--text-secondary);margin-top:0.5rem;">' + esc(v.nameEn) + '</div>' : '') +
     (v.details || []).map(d => '<div class="venue-detail">' + esc(d) + '</div>').join('') +
+    (v.mapEmbed ? '<div class="venue-map"><iframe src="' + v.mapEmbed + '" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>' : '') +
     (v.mapUrl ? '<div class="venue-detail"><a href="' + v.mapUrl + '" target="_blank" rel="noopener" style="color:var(--color-accent);">Map</a></div>' : '') +
     (!v.nameKo && !v.nameEn ? '<div class="venue-detail">To be announced</div>' : '');
 
@@ -127,7 +148,7 @@ const __observer = new IntersectionObserver((entries) => {
 document.querySelectorAll('.animate-on-scroll').forEach(el => __observer.observe(el));
 document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('mobile-open')));
 /* ---------- tabs: Home (hero + about + organizers) / Dates / Speakers / Program / Photos / Venue ---------- */
-const __views = ['home', 'dates', 'speakers', 'program', 'photos', 'venue'];
+const __views = ['home', 'speakers', 'program', 'photos', 'venue'];
 function showView() {
   let v = (location.hash || '#home').slice(1);
   if (v === 'hero' || v === 'overview' || v === 'organizers') v = 'home';
