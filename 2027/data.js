@@ -39,13 +39,13 @@ window.WORKSHOP = {
       heading: 'Day 1 - January 15 (Fri)',
       blocks: [
         { chair: 'TBA', items: [
-        { time: '13:00 - 14:00', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
+        { slot: 'D1-1', time: '13:00 - 14:00', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
         { time: '14:00 - 14:15', event: 'Break' },
-        { time: '14:15 - 15:15', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
+        { slot: 'D1-2', time: '14:15 - 15:15', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
         { time: '15:15 - 15:45', event: 'Break' },
-        { time: '15:45 - 16:45', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
+        { slot: 'D1-3', time: '15:45 - 16:45', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
         { time: '16:45 - 17:00', event: 'Break' },
-        { time: '17:00 - 18:00', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
+        { slot: 'D1-4', time: '17:00 - 18:00', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
         ] },
       ],
     },
@@ -53,21 +53,30 @@ window.WORKSHOP = {
       heading: 'Day 2 - January 16 (Sat)',
       blocks: [
         { chair: 'TBA', items: [
-        { time: '10:00 - 11:00', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
+        { slot: 'D2-1', time: '10:00 - 11:00', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
         { time: '11:00 - 11:15', event: 'Break' },
-        { time: '11:15 - 12:15', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
+        { slot: 'D2-2', time: '11:15 - 12:15', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
         ] },
         { time: '12:15 - 14:00', event: 'Lunch' },
         { chair: 'TBA', items: [
-        { time: '14:00 - 15:00', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
+        { slot: 'D2-3', time: '14:00 - 15:00', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
         { time: '15:00 - 15:15', event: 'Break' },
-        { time: '15:15 - 16:15', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
+        { slot: 'D2-4', time: '15:15 - 16:15', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
         { time: '16:15 - 16:30', event: 'Break' },
-        { time: '16:30 - 17:30', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
+        { slot: 'D2-5', time: '16:30 - 17:30', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
         ] },
       ],
     },
   ],
+
+  // 등록: 강연자/참가자 구글 폼 + 승인된 강연 목록(구글 시트 Public 탭, CSV)
+  // 시트의 Responses 탭에서 Approved 체크 + Slot(D1-1 ~ D2-5) 선택 → 시간표/팝업/Speakers에 자동 반영 (최대 5분 지연)
+  registration: {
+    speakerForm: 'https://docs.google.com/forms/d/e/1FAIpQLSf6xhe_THxFr491D7bRBugnDAF8lnEP5hUVcuHxfztFLyP_vg/viewform?usp=pp_url&entry.26784004=Speaker',
+    participantForm: 'https://docs.google.com/forms/d/e/1FAIpQLSf6xhe_THxFr491D7bRBugnDAF8lnEP5hUVcuHxfztFLyP_vg/viewform?usp=pp_url&entry.26784004=Participant',
+    approvedCsv: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSKOEXUrxNnF8F8kzEfA9ECwQBOJWCu6HuwIoA2_DR3TLVA9TzMjShmyjvnLhlnaUTs5E6ax8m_cXtB/pub?gid=1491366729&single=true&output=csv',
+    note: '',
+  },
 
   photos: [], // 예: { src: 'photo/group1.jpeg', caption: 'Group Photo 1' }
 
