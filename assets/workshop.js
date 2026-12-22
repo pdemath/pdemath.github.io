@@ -135,16 +135,36 @@ function __render() {
   if (W.sponsorText) $('footerSponsor').innerHTML = '<span class="sponsor-label">후원</span><span class="sponsor-list">' + esc(W.sponsorText) + '</span>';
   else $('footerSponsor').remove();
   $('footerCopyright').textContent = '© ' + W.year + ' ' + W.seriesName + '.';
-  // Registration tab: one Google Form (speaker / participant is chosen inside the form)
+  // Registration tab: attendance registration + abstract submission (two Google Forms)
   const R = W.registration || {};
   if ($('registrationContent')) {
-    if (!R.form) { $('registrationContent').innerHTML = tba('Registration will open soon.'); }
+    const forms = [
+      R.form && { id: 'reg', label: '참석 신청 (Registration)', url: R.form,
+        text: '강연자와 일반 참가자 모두 참석 신청을 해 주세요.<br>Speakers and participants, please register here.' },
+      R.abstractForm && { id: 'abs', label: '초록 제출 (Abstract submission)', url: R.abstractForm,
+        text: '강연자는 발표 제목과 초록을 여기에서 제출해 주세요. 수정이 필요하면 다시 제출하시면 됩니다.<br>Speakers, please submit your title and abstract here. To make changes, simply submit again.' }
+    ].filter(Boolean);
+    if (!forms.length) { $('registrationContent').innerHTML = tba('Registration will open soon.'); }
     else {
       $('registrationContent').innerHTML =
         (R.note ? '<p class="section-subtitle" style="text-align:center;margin-bottom:1.5rem;">' + esc(R.note) + '</p>' : '') +
-        '<p class="section-subtitle" style="text-align:center;margin-bottom:1.5rem;">강연자와 일반 참가자 모두 아래 양식으로 등록해 주세요.<br>Speakers and participants, please register using the form below.<br>' +
-        '<a href="' + R.form + '" target="_blank" rel="noopener" style="color:var(--color-accent);font-size:0.9rem;">양식이 보이지 않으면 여기를 눌러 주세요 (Open the form)</a></p>' +
-        '<iframe class="reg-frame" loading="lazy" src="' + R.form + (R.form.includes('?') ? '&' : '?') + 'embedded=true">Loading…</iframe>';
+        '<div class="reg-buttons" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.25rem;">' +
+        forms.map(f => '<button type="button" class="btn reg-btn" data-reg="' + f.id + '">' + f.label + '</button>').join('') + '</div>' +
+        '<div id="regFrameWrap"></div>';
+      const show = id => {
+        const f = forms.find(x => x.id === id) || forms[0];
+        document.querySelectorAll('.reg-btn').forEach(b => {
+          const on = b.dataset.reg === f.id;
+          b.classList.toggle('active', on);
+          b.style.opacity = on ? '1' : '0.55';
+        });
+        $('regFrameWrap').innerHTML =
+          '<p class="section-subtitle" style="text-align:center;margin-bottom:1rem;">' + f.text + '<br>' +
+          '<a href="' + f.url + '" target="_blank" rel="noopener" style="color:var(--color-accent);font-size:0.9rem;">양식이 보이지 않으면 여기를 눌러 주세요 (Open the form)</a></p>' +
+          '<iframe class="reg-frame" loading="lazy" src="' + f.url + (f.url.includes('?') ? '&' : '?') + 'embedded=true">Loading…</iframe>';
+      };
+      document.querySelectorAll('.reg-btn').forEach(b => b.addEventListener('click', () => show(b.dataset.reg)));
+      show(forms[0].id);
     }
   }
 }
