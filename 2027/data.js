@@ -14,7 +14,7 @@ window.WORKSHOP = {
   heroTitle: 'PDE and Applied Mathematics',
   heroDescription: 'Join us for two days of research presentations in Machine Learning, Partial Differential Equations, and Applied Mathematics.',
   dates: 'January 15-16, 2027',
-  location: 'Incheon, South Korea',
+  location: 'Incheon, South Korea (venue TBA)',
 
   overview: 'The 2027 Winter Workshop on PDE and Applied Mathematics continues the <a href="2026/" style="color:var(--color-accent);">2026</a> and <a href="2024/" style="color:var(--color-accent);">2024</a> workshops. It will be held on January 15-16, 2027 in Incheon. More details will be announced soon.',
 
@@ -28,22 +28,51 @@ window.WORKSHOP = {
   //   title: 'Talk title', abstract: 'Abstract with math like $L^2$ ...' },
   speakers: [],
 
-  programNote: '',
+  programNote: 'Each talk is 1 hour. Click a talk to see its title and abstract.',
   programBook: null, // 예: 'program.pdf' (파일을 2027 폴더에 올린 뒤)
 
-  // 예:
-  // { heading: 'Day 1 - January 11 (Mon)', blocks: [
-  //     { time: '12:50 - 13:00', event: 'Opening Remarks' },       // 좌장 없는 줄
-  //     { chair: 'Chair Name', items: [                             // 같은 좌장 세션
-  //         { time: '13:00 - 14:15', speaker: 'Name', affiliation: 'Univ', title: 'Talk', tag: 'Topic' },
-  //     ] },
-  //     { time: '18:00 -', event: 'Dinner' },
-  // ] },
-  program: [],
+  // 발표자가 정해지면 speaker / affiliation / title / abstract 를 채우세요.
+  // 시간표의 발표를 클릭하면 제목과 초록이 팝업으로 뜹니다. ($...$ 로 LaTeX 수식 사용 가능)
+  // 좌장(chair)이 정해지면 'TBA' 를 이름으로 바꾸세요.
+  program: [
+    {
+      heading: 'Day 1 - January 15 (Fri)',
+      blocks: [
+        { chair: 'TBA', items: [
+        { time: '13:00 - 14:00', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
+        { time: '14:00 - 14:15', event: 'Break' },
+        { time: '14:15 - 15:15', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
+        { time: '15:15 - 15:30', event: 'Break' },
+        { time: '15:30 - 16:30', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
+        { time: '16:30 - 16:45', event: 'Break' },
+        { time: '16:45 - 17:45', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
+        ] },
+      ],
+    },
+    {
+      heading: 'Day 2 - January 16 (Sat)',
+      blocks: [
+        { chair: 'TBA', items: [
+        { time: '10:00 - 11:00', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
+        { time: '11:00 - 11:15', event: 'Break' },
+        { time: '11:15 - 12:15', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
+        ] },
+        { time: '12:15 - 13:45', event: 'Lunch' },
+        { chair: 'TBA', items: [
+        { time: '13:45 - 14:45', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
+        { time: '14:45 - 15:00', event: 'Break' },
+        { time: '15:00 - 16:00', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
+        { time: '16:00 - 16:15', event: 'Break' },
+        { time: '16:15 - 17:15', speaker: 'TBA', affiliation: '', title: '', abstract: '' },
+        ] },
+      ],
+    },
+  ],
 
   photos: [], // 예: { src: 'photo/group1.jpeg', caption: 'Group Photo 1' }
 
-  venue: { nameKo: '인천', nameEn: 'Incheon', details: ['Specific venue to be announced (추후 공지)'], mapUrl: '' },
+  // 지도: mapEmbed 에 구글 지도 '공유 > 지도 퍼가기'의 src 주소를 넣으면 지도가 표시됩니다. mapUrl 은 지도 링크 버튼.
+  venue: { nameKo: '인천', nameEn: 'Incheon', details: ['Specific venue to be announced (추후 공지)'], mapUrl: '', mapEmbed: '' },
 
   organizers: [
     { nameKo: '이명수', nameEn: 'Myeong-Su Lee', affiliation: '전북대학교<br>Jeonbuk National University' },
