@@ -222,7 +222,7 @@ const __observer = new IntersectionObserver((entries) => {
 document.querySelectorAll('.animate-on-scroll').forEach(el => __observer.observe(el));
 document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('mobile-open')));
 /* ---------- tabs: Home (hero + about + organizers) / Dates / Speakers / Program / Photos / Venue ---------- */
-const __views = ['home', 'speakers', 'program', 'registration', 'photos', 'venue'];
+const __views = ['home', 'speakers', 'program', 'registration', 'participants', 'photos', 'venue'];
 function showView() {
   let v = (location.hash || '#home').slice(1);
   if (v === 'hero' || v === 'overview' || v === 'organizers') v = 'home';
@@ -255,3 +255,28 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active')); closeLightboxForce(); document.body.style.overflow = ''; }
   if (document.getElementById('photoLightbox').classList.contains('active')) { if (e.key === 'ArrowLeft') changePhoto(-1); if (e.key === 'ArrowRight') changePhoto(1); }
 });
+
+/* ---------- participant list from Google Sheet (Participants tab, published as CSV) ---------- */
+(async function () {
+  const el = document.getElementById('participantsContent');
+  if (!el) return;
+  const R = (window.WORKSHOP || {}).registration || {};
+  const empty = '<p class="section-subtitle" style="text-align:center;">아직 등록된 참가자가 없습니다.<br>No participants registered yet.</p>';
+  if (!R.participantsCsv) { el.innerHTML = empty; return; }
+  try {
+    const text = await (await fetch(R.participantsCsv + (R.participantsCsv.includes('?') ? '&' : '?') + '_=' + Date.now())).text();
+    const seen = new Set(), list = [];
+    __csvParse(text).slice(1).forEach(r => {
+      const en = (r[0] || '').trim(), ko = (r[1] || '').trim(), aff = (r[2] || '').trim();
+      if (!en && !ko) return;
+      const key = (en + '|' + ko).toLowerCase().replace(/\s+/g, ' ');
+      if (seen.has(key)) return;
+      seen.add(key); list.push({ en, ko, aff });
+    });
+    if (!list.length) { el.innerHTML = empty; return; }
+    el.innerHTML = '<p class="section-subtitle" style="text-align:center;margin-bottom:1.5rem;">참가자 ' + list.length + '명 (Participants: ' + list.length + ')</p>' +
+      '<table class="participants-table"><thead><tr><th>#</th><th>Name</th><th>Affiliation</th></tr></thead><tbody>' +
+      list.map((p, i) => '<tr><td>' + (i + 1) + '</td><td>' + __h(p.ko ? p.ko + ' (' + p.en + ')' : p.en) + '</td><td>' + __h(p.aff) + '</td></tr>').join('') +
+      '</tbody></table>';
+  } catch (e) { console.warn('Could not load participants', e); el.innerHTML = empty; }
+})();
