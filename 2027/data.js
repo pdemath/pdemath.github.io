@@ -26,7 +26,9 @@ window.WORKSHOP = {
   // 예:
   // { nameKo: '홍길동 교수님', nameEn: 'Gildong Hong', affiliation: 'OO대학교 수학과',
   //   title: 'Talk title', abstract: 'Abstract with math like $L^2$ ...' },
-  speakers: [],
+  speakers: [
+    { nameKo: '황영진', nameEn: 'Youngjin Hwang', affiliation: 'Chonnam National University' },
+  ],
 
   programNote: 'Each talk is 1 hour. Click a talk to see its title and abstract.',
   programBook: null, // 예: 'program.pdf' (파일을 2027 폴더에 올린 뒤)
