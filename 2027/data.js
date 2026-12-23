@@ -78,6 +78,7 @@ window.WORKSHOP = {
     form: 'https://docs.google.com/forms/d/e/1FAIpQLSf6xhe_THxFr491D7bRBugnDAF8lnEP5hUVcuHxfztFLyP_vg/viewform',
     abstractForm: 'https://docs.google.com/forms/d/e/1FAIpQLSeOuqOdp55fuPT2Ze11ALOuEsQKIU2LjDCfWLh5NvskpewR0g/viewform',
     approvedCsv: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRF1Zq4YheDiUbjOwtaW0DC0sh-GxhnrwsNdybi8yoWqxvRaKhuqdphTg8e3jfrJDwHkBdAwp_3y9vm/pub?gid=1693651114&single=true&output=csv',
+    participantsCsv: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRF1Zq4YheDiUbjOwtaW0DC0sh-GxhnrwsNdybi8yoWqxvRaKhuqdphTg8e3jfrJDwHkBdAwp_3y9vm/pub?gid=1061401095&single=true&output=csv',
     note: '',
   },
 
