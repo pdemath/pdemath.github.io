@@ -198,7 +198,10 @@ function __h(s) { return String(s || '').trim().replace(/&/g, '&amp;').replace(/
         const [en, ko, aff, title, abs, slot] = r;
         if (!en || !en.trim()) return;
         const sp = { nameEn: __h(en), nameKo: __h(ko), affiliation: __h(aff), title: __h(title), abstract: __h(abs) };
-        if (!W.speakers.some(s => s.nameEn === sp.nameEn)) W.speakers.push(sp);
+        const norm = x => String(x || '').toLowerCase().replace(/[\s.\-]+/g, '');
+        const ex = W.speakers.find(s => norm(s.nameEn) === norm(sp.nameEn) || (sp.nameKo && s.nameKo && norm(s.nameKo) === norm(sp.nameKo)));
+        if (ex) { ex.title = sp.title || ex.title; ex.abstract = sp.abstract || ex.abstract; ex.affiliation = ex.affiliation || sp.affiliation; ex.nameKo = ex.nameKo || sp.nameKo; sp.nameEn = ex.nameEn; }
+        else W.speakers.push(sp);
         const it = slotMap[(slot || '').trim()];
         if (it) { it.speaker = sp.nameEn; it.affiliation = sp.affiliation; it.title = sp.title; it.abstract = sp.abstract; }
       });
