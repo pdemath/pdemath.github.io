@@ -102,5 +102,5 @@ window.WORKSHOP = {
   ],
 
   logos: [],        // 예: { src: 'inha.png', alt: 'Inha University' } (로고 파일을 2027 폴더에 올린 뒤)
-  sponsorText: '인하대학교 · 전북대학교 G-LAMP',
+  sponsorText: '인하대학교',
 };
