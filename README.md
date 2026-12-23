@@ -32,7 +32,8 @@ Registration 탭에 버튼 두 개: **참석 신청** / **초록 제출** (구�
 - 응답 시트 (두 폼 공용): https://docs.google.com/spreadsheets/d/1eqPuNoX8RPMom-t1Str3CA-coo77a-oNZ5F1qRbLNto/edit
   - `Responses` 탭: 참석 신청 명단 (비공개)
   - `Abstracts` 탭: 초록 제출 (비공개). 여기서 승인
-  - `Participants` 탭: 참석 신청 중 '일반 참가자'의 이름, 한글 이름, 소속을 자동으로 모음 (이메일 없음). 웹에 게시되어 홈페이지 Participants 탭에 약 5분 뒤 반영. 같은 이름이 두 번 신청하면 한 번만 표시
+  - `Participants` 탭: 참석 신청한 모든 사람(강연자+일반 참가자)의 이름, 한글 이름, 소속, 등록 유형을 자동으로 모음 (이메일 없음, 승인 불필요). 웹에 게시되어 약 5분 뒤 반영
+  - 홈페이지 Participants 탭 = 조직위(data.js organizers) + 초청 강연자(data.js speakers) + 위 등록자. 같은 사람은 한 번만 표시
   - 명단에서 빼려면 Responses 탭에서 해당 줄 삭제 (또는 등록 유형 칸 수정)
   - `Public` 탭: 승인된 초록만 자동으로 모임 (이메일 없음). 이 탭만 웹에 게시됨.
 - 승인 방법: Abstracts 탭에서 해당 줄의 **Approved** 체크 + **Slot** 선택
