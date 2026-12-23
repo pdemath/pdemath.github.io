@@ -259,27 +259,37 @@ document.addEventListener('keydown', (e) => {
   if (document.getElementById('photoLightbox').classList.contains('active')) { if (e.key === 'ArrowLeft') changePhoto(-1); if (e.key === 'ArrowRight') changePhoto(1); }
 });
 
-/* ---------- participant list from Google Sheet (Participants tab, published as CSV) ---------- */
+/* ---------- participant list: organizers + invited speakers + everyone who registered (Google Sheet, Participants tab) ---------- */
 (async function () {
   const el = document.getElementById('participantsContent');
   if (!el) return;
-  const R = (window.WORKSHOP || {}).registration || {};
-  const empty = '<p class="section-subtitle" style="text-align:center;">아직 등록된 참가자가 없습니다.<br>No participants registered yet.</p>';
-  if (!R.participantsCsv) { el.innerHTML = empty; return; }
-  try {
-    const text = await (await fetch(R.participantsCsv + (R.participantsCsv.includes('?') ? '&' : '?') + '_=' + Date.now())).text();
-    const seen = new Set(), list = [];
-    __csvParse(text).slice(1).forEach(r => {
-      const en = (r[0] || '').trim(), ko = (r[1] || '').trim(), aff = (r[2] || '').trim();
-      if (!en && !ko) return;
-      const key = (en + '|' + ko).toLowerCase().replace(/\s+/g, ' ');
-      if (seen.has(key)) return;
-      seen.add(key); list.push({ en, ko, aff });
-    });
-    if (!list.length) { el.innerHTML = empty; return; }
-    el.innerHTML = '<p class="section-subtitle" style="text-align:center;margin-bottom:1.5rem;">참가자 ' + list.length + '명 (Participants: ' + list.length + ')</p>' +
-      '<table class="participants-table"><thead><tr><th>#</th><th>Name</th><th>Affiliation</th></tr></thead><tbody>' +
-      list.map((p, i) => '<tr><td>' + (i + 1) + '</td><td>' + __h(p.ko ? p.ko + ' (' + p.en + ')' : p.en) + '</td><td>' + __h(p.aff) + '</td></tr>').join('') +
-      '</tbody></table>';
-  } catch (e) { console.warn('Could not load participants', e); el.innerHTML = empty; }
+  const W = window.WORKSHOP || {}, R = W.registration || {};
+  const norm = x => String(x || '').toLowerCase().replace(/<[^>]*>/g, '').replace(/[\s.\-]+/g, '');
+  const engAff = a => { const parts = String(a || '').split(/<br\s*\/?>/i); return parts[parts.length - 1].trim(); };
+  const ROLE = { org: '조직위 (Organizer)', spk: '강연자 (Speaker)', par: '참가자 (Participant)' };
+  const list = [];
+  const add = (en, ko, aff, role) => {
+    en = String(en || '').trim(); ko = String(ko || '').trim();
+    if (!en && !ko) return;
+    if (list.some(p => (en && norm(p.en) === norm(en)) || (ko && p.ko && norm(p.ko) === norm(ko)))) return;
+    list.push({ en, ko, aff: String(aff || '').trim(), role });
+  };
+  (W.organizers || []).forEach(o => add(o.nameEn, o.nameKo, engAff(o.affiliation), 'org'));
+  const staticSpeakers = (W.speakers || []).slice();
+  let rows = [];
+  if (R.participantsCsv) {
+    try {
+      const text = await (await fetch(R.participantsCsv + (R.participantsCsv.includes('?') ? '&' : '?') + '_=' + Date.now())).text();
+      rows = __csvParse(text).slice(1);
+    } catch (e) { console.warn('Could not load participants', e); }
+  }
+  const isSpk = r => /강연자|speaker/i.test(r[3] || '');
+  staticSpeakers.forEach(s => add(s.nameEn, s.nameKo, engAff(s.affiliation), 'spk'));
+  rows.filter(isSpk).forEach(r => add(r[0], r[1], r[2], 'spk'));
+  rows.filter(r => !isSpk(r)).forEach(r => add(r[0], r[1], r[2], 'par'));
+  if (!list.length) { el.innerHTML = '<p class="section-subtitle" style="text-align:center;">아직 등록된 참가자가 없습니다.<br>No participants registered yet.</p>'; return; }
+  el.innerHTML = '<p class="section-subtitle" style="text-align:center;margin-bottom:1.5rem;">참석자 ' + list.length + '명 (Participants: ' + list.length + ')</p>' +
+    '<table class="participants-table"><thead><tr><th>#</th><th>Name</th><th>Affiliation</th><th>Role</th></tr></thead><tbody>' +
+    list.map((p, i) => '<tr><td>' + (i + 1) + '</td><td>' + __h(p.ko ? p.ko + ' (' + p.en + ')' : p.en) + '</td><td>' + __h(p.aff) + '</td><td>' + ROLE[p.role] + '</td></tr>').join('') +
+    '</tbody></table>';
 })();
