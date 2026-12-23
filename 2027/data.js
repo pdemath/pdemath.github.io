@@ -28,6 +28,7 @@ window.WORKSHOP = {
   //   title: 'Talk title', abstract: 'Abstract with math like $L^2$ ...' },
   speakers: [
     { nameKo: '황영진', nameEn: 'Youngjin Hwang', affiliation: 'Chonnam National University' },
+    { nameKo: '이원재', nameEn: 'Wonjae Lee', affiliation: 'KAIST' },
   ],
 
   programNote: 'Each talk is 1 hour. Click a talk to see its title and abstract.',
