@@ -289,7 +289,7 @@ document.addEventListener('keydown', (e) => {
   rows.filter(r => !isSpk(r)).forEach(r => add(r[0], r[1], r[2], 'par'));
   if (!list.length) { el.innerHTML = '<p class="section-subtitle" style="text-align:center;">아직 등록된 참가자가 없습니다.<br>No participants registered yet.</p>'; return; }
   el.innerHTML = '<p class="section-subtitle" style="text-align:center;margin-bottom:1.5rem;">참석자 ' + list.length + '명 (Participants: ' + list.length + ')</p>' +
-    '<table class="participants-table"><thead><tr><th>#</th><th>Name</th><th>Affiliation</th><th>Role</th></tr></thead><tbody>' +
-    list.map((p, i) => '<tr><td>' + (i + 1) + '</td><td>' + __h(p.ko ? p.ko + ' (' + p.en + ')' : p.en) + '</td><td>' + __h(p.aff) + '</td><td>' + ROLE[p.role] + '</td></tr>').join('') +
+    '<table class="participants-table"><thead><tr><th>#</th><th>Name</th><th>Affiliation</th></tr></thead><tbody>' +
+    list.map((p, i) => '<tr><td>' + (i + 1) + '</td><td>' + __h(p.ko ? p.ko + ' (' + p.en + ')' : p.en) + '</td><td>' + __h(p.aff) + '</td></tr>').join('') +
     '</tbody></table>';
 })();
