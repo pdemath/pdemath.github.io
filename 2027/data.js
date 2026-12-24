@@ -16,7 +16,9 @@ window.WORKSHOP = {
   dates: 'January 15-16, 2027',
   location: 'Incheon, South Korea (venue TBA)',
 
-  overview: 'The 2027 Winter Workshop on PDE and Applied Mathematics continues the <a href="2026/" style="color:var(--color-accent);">2026</a> and <a href="2024/" style="color:var(--color-accent);">2024</a> workshops. It will be held on January 15-16, 2027 in Incheon. More details will be announced soon.',
+  overview: 'The Winter Workshop on PDE and Applied Mathematics began at KAIST in <a href="2024/" style="color:var(--color-accent);">2024</a> and continued in <a href="2026/" style="color:var(--color-accent);">2026</a>, and the 2027 workshop carries the series forward. ' +
+    'It is a gathering where young researchers in applied mathematics, working on partial differential equations, scientific computing, machine learning, and related areas, can freely share their research and exchange ideas.<br><br>' +
+    'The 2027 workshop will be held on January 15-16, 2027 in Incheon. More details will be announced soon.',
 
   // 예: { day: 'Dec 31', year: '2026', title: 'Registration Deadline', text: 'Last day to register for the workshop' },
   importantDates: [
@@ -73,7 +75,7 @@ window.WORKSHOP = {
   ],
 
   // 등록: 참석 신청 폼(form) + 초록 제출 폼(abstractForm). approvedCsv = 승인된 초록 + 승인된 강연 목록(구글 시트 Public 탭, CSV)
-  // 시트의 Responses 탭에서 Approved 체크 + Slot(D1-1 ~ D2-5) 선택 → 시간표/팝업/Speakers에 자동 반영 (최대 5분 지연)
+  // 시트의 Abstracts 탭에서 Approved 체크 + Slot(D1-1 ~ D2-5) 선택 → 시간표/팝업/Speakers에 자동 반영 (최대 5분 지연)
   registration: {
     form: 'https://docs.google.com/forms/d/e/1FAIpQLSf6xhe_THxFr491D7bRBugnDAF8lnEP5hUVcuHxfztFLyP_vg/viewform',
     abstractForm: 'https://docs.google.com/forms/d/e/1FAIpQLSeOuqOdp55fuPT2Ze11ALOuEsQKIU2LjDCfWLh5NvskpewR0g/viewform',
