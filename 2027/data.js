@@ -32,6 +32,7 @@ window.WORKSHOP = {
     { nameKo: '황영진', nameEn: 'Youngjin Hwang', affiliation: 'Chonnam National University' },
     { nameKo: '이원재', nameEn: 'Wonjae Lee', affiliation: 'KAIST' },
     { nameKo: '이진실', nameEn: 'Jinsil Lee', affiliation: 'Seoul National University' },
+    { nameKo: '최명제', nameEn: 'Myungje Choi', affiliation: 'Seoul National University' },
   ],
 
   programNote: 'Each talk is 1 hour. Click a talk to see its title and abstract.',
